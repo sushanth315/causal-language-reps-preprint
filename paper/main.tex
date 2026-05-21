@@ -1,0 +1,1202 @@
+\documentclass[11pt]{article}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+
+% ---------- Hyperlink setup ----------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% ---------- Title ----------
+\title{Decodability is Not Causal Alignment: Intervention-Based Evaluation of Sequential Language Representations}
+
+\author{
+Sushanth Reddy \\
+\texttt{sushanthreddy2202@gmail.com}
+}
+
+\date{May 2026}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\begin{abstract}
+Language model representations encode rich information about entities, events, and states, but it is unclear whether this information is organized in a way that behaves consistently under intervention. We use \emph{operational causal alignment} narrowly: a representation is aligned when it changes at the timestep of a known intervention, changes intervention-targeted variables, and preserves unrelated variables.
+
+We study this question in a controlled sequential language setting using synthetic hotel operational logs with known temporal state variables and controlled interventions. We compare oracle structured states, LLM-extracted silver states, raw latent embeddings, and out-of-fold probe-decoded latent states. Silver structured states preserve intervention locality strongly despite extraction noise, achieving a temporal locality score of 0.9087. Raw latent embeddings show a different pattern: they respond strongly to issue-type changes but show weak exact onset alignment for state-change and event-removal interventions, with scores of 0.0809 and 0.1371 respectively.
+
+Out-of-fold supervised probes recover many structured variables from the same embeddings, and the decoded states achieve strong temporal locality of 0.9175. We interpret this as evidence that relevant state information is recoverable from embeddings, not as evidence that raw embedding space is itself causally organized. These results show that decodability and intervention-local causal alignment should be evaluated separately in sequential language representations.
+\end{abstract}
+
+\section{Introduction}
+
+Language models produce dense representations that capture rich information about text. These representations often encode entities, events, relations, and states, and they can support strong performance on many downstream tasks. However, encoding information is not the same as organizing that information in a way that behaves like a causal variable under intervention.
+
+This distinction matters in sequential language settings. In many real systems, text describes a changing world: an issue is reported, a team is assigned, an action is taken, and the state later becomes resolved, delayed, or unresolved. If a representation is causally aligned with this process, then a controlled intervention should produce a local and temporally meaningful change. For example, changing an issue from a Wi-Fi problem to a billing problem should affect the issue type and related downstream variables, while leaving unrelated variables stable. Similarly, removing a resolution event should change the state trajectory at the correct point in the sequence.
+
+In this paper, we study whether language representations show this kind of intervention-local temporal behavior. We use synthetic hotel operational logs as a controlled sequential language environment. Each sequence describes a multi-step hotel issue, such as an air-conditioning problem, Wi-Fi failure, towel request, billing dispute, or noise complaint. Each sequence is paired with structured temporal state variables, including room, issue type, issue state, resolution delay, assigned department, root cause, and guest sentiment. We then apply controlled interventions, including issue-type changes, state changes, event removals, and temporal reordering.
+
+We compare four representation types. First, gold structured temporal states provide an oracle reference. Second, silver structured states are extracted from text using an LLM and represent a noisy but explicit structured representation. Third, raw latent embeddings represent each temporal prefix using a dense embedding model. Fourth, probed latent states decode structured variables from embeddings using out-of-fold supervised probes. Figure~\ref{fig:pipeline} summarizes the evaluation pipeline.
+
+Our results show a clear distinction between information encoding and causal alignment. Raw latent embeddings respond strongly to large surface semantic changes, such as issue-type changes, but show weak onset alignment for state-change and event-removal interventions. However, out-of-fold probes recover many of the same structured variables from the embeddings, and the decoded states preserve intervention locality strongly. This suggests that causal state information is present in latent embeddings, but raw embedding geometry does not expose it as clean, intervention-local temporal dynamics.
+
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=black!65,
+    title=\textbf{Operational definition used in this paper},
+    fonttitle=\bfseries,
+    sharp corners,
+    boxrule=0.6pt
+]
+We use \emph{causal alignment} in an operational and limited sense. A representation is more aligned with a known intervention when it satisfies three criteria:
+
+\begin{itemize}
+    \item \textbf{Target change:} variables targeted by the intervention, or expected downstream variables, should change in the representation.
+    \item \textbf{Constant preservation:} variables unrelated to the intervention should remain stable.
+    \item \textbf{Onset alignment:} the representation should reflect the change at the timestep where the gold state first changes.
+\end{itemize}
+
+This definition does not claim to identify true causal variables from observational data. It only evaluates intervention-local behavior under known controlled edits.
+\end{tcolorbox}
+
+This paper makes four contributions:
+\begin{enumerate}[leftmargin=*]
+    \item We introduce an intervention-based evaluation setup for studying \emph{operational causal alignment} in sequential language representations.
+    \item We compare oracle structured states, LLM-extracted structured states, raw latent embeddings, and supervised probe-decoded latent states under the same controlled interventions.
+    \item We show that, in this benchmark, high decodability does not imply intervention-local behavior in raw embedding geometry: embeddings can contain recoverable state information while still failing to show clean temporal intervention behavior under controlled edits.
+    \item We release the benchmark data, prompts, validation scripts, evaluation scripts, and experiment outputs to support reproducibility.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.3cm and 1.4cm,
+    box/.style={
+        rectangle,
+        rounded corners,
+        draw=black,
+        align=center,
+        minimum width=3.2cm,
+        minimum height=1.0cm,
+        font=\small
+    },
+    smallbox/.style={
+        rectangle,
+        rounded corners,
+        draw=black,
+        align=center,
+        minimum width=2.8cm,
+        minimum height=0.9cm,
+        font=\small
+    },
+    arrow/.style={-{Latex[length=2mm]}, thick}
+]
+
+\node[box] (seq) {Original and\\Intervened Sequences};
+
+\node[box, below=of seq] (prefix) {Temporal Prefixes\\$x_{\leq t}$};
+
+\node[smallbox, below left=of prefix] (gold) {Gold Structured\\States};
+\node[smallbox, below=of prefix] (silver) {Silver LLM-Extracted\\States};
+\node[smallbox, below right=of prefix] (latent) {Raw Latent\\Embeddings};
+
+\node[smallbox, below=of latent] (probe) {Out-of-Fold\\Probe-Decoded States};
+
+\node[box, below=2.0cm of silver] (eval) {Evaluation\\Locality, Onset Alignment,\\Constant Preservation};
+
+\draw[arrow] (seq) -- (prefix);
+\draw[arrow] (prefix) -- (gold);
+\draw[arrow] (prefix) -- (silver);
+\draw[arrow] (prefix) -- (latent);
+\draw[arrow] (latent) -- (probe);
+
+\draw[arrow] (gold) -- (eval);
+\draw[arrow] (silver) -- (eval);
+\draw[arrow] (latent) -- (eval);
+\draw[arrow] (probe) -- (eval);
+
+\end{tikzpicture}
+\caption{Overview of the evaluation pipeline. We construct temporal prefixes from original and intervened sequences, compare structured and latent representations, and evaluate whether each representation changes locally and at the correct time under intervention.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Related Work}
+
+\subsection{Causal Representation Learning and Causal Abstraction}
+
+Causal representation learning studies whether learned representations recover variables that support intervention, generalization, and causal reasoning. Schölkopf et al.~\cite{scholkopf2021toward} argue that a central challenge is discovering high-level causal variables from low-level observations. This motivates our question: if a representation contains information about a state variable, does it also behave like that variable under intervention?
+
+Our work is also related to causal abstraction, where the goal is to understand when a high-level model preserves the relevant causal structure of a lower-level system. Geiger et al.~\cite{geiger2021causal} use interchange interventions to test whether neural representations have the causal properties of variables in an interpretable causal model, and later work uses interchange intervention training to encourage neural models to realize target causal structures~\cite{geiger2022inducing}. We do not claim to solve causal abstraction or identify true causal variables from observational data. Instead, we use a controlled sequential language setting with known state variables and known interventions. This lets us ask a narrower question: when a known state variable changes, do different representation types change locally and at the correct time?
+
+\subsection{Intervention-Based Analysis of Neural Representations}
+
+Intervention-based methods are widely used to study neural models. Work on causal tracing and model editing asks how internal components contribute to model behavior by modifying hidden activations or factual associations. Meng et al.~\cite{meng2022rome} use causal tracing and model editing to locate factual associations in GPT models. Causal mediation analysis has also been used to identify which parts of neural NLP models are causally implicated in behavior~\cite{vig2020causal}.
+
+Our setting is different. We do not intervene on model weights, hidden activations, or attention heads. Instead, we intervene on the input sequence and evaluate how different representations of that sequence respond over time. This distinction is important: our goal is not to locate a fact inside a model, but to test whether a representation of a changing textual world reflects controlled changes to entities, events, and states at the correct timestep.
+
+\subsection{Language Representation Probing}
+
+A large body of work studies what information is encoded in language model representations. Probing methods train supervised models to predict linguistic, semantic, or factual properties from hidden states or embeddings. Surveys of representation analysis and probing show that neural language models encode many linguistic and semantic properties~\cite{rogers2020primer,belinkov2022probing}. Tenney et al.~\cite{tenney2019bert} show that BERT representations encode many parts of the traditional NLP pipeline, while Hewitt and Manning~\cite{hewitt2019structural} show that syntactic structure can be recovered through a structural probe.
+
+However, probe accuracy is difficult to interpret. Hewitt and Liang~\cite{hewitt2019control} argue that high probe accuracy can reflect probe capacity or dataset artifacts rather than the structure of the representation itself, and they propose control tasks to make probing results more interpretable. Elazar et al.~\cite{elazar2021amnesic} argue that probing can show what information is encoded without showing how that information is used, and Ravichander et al.~\cite{ravichander2021probing} show that high probing accuracy does not necessarily imply task relevance. Our work follows this caution by using out-of-fold probes, majority baselines, and shuffled-label controls.
+
+The main difference is that our question is not only whether a variable is decodable. We also ask whether the raw representation changes locally and at the correct time when that variable is intervened on. This distinction is central to our results: a variable may be recoverable from embeddings while raw embedding geometry still fails to expose clean intervention-local behavior.
+
+\subsection{Counterfactual and Intervention-Based Evaluation}
+
+Counterfactual evaluation tests whether models respond appropriately when task-relevant parts of an example are changed. Kaushik et al.~\cite{kaushik2020cad} study counterfactually augmented data by editing examples to change task-relevant features while preserving other aspects of the input. This helps reveal whether models rely on robust features or spurious correlations.
+
+Our work uses a similar controlled-edit idea, but the evaluation target is different. We are not primarily evaluating final task accuracy. Instead, we evaluate representation behavior over time. For each original and intervened sequence, we compare temporal prefixes and measure whether the representation detects changed variables, preserves unchanged variables, and shifts when the gold state first changes. This turns counterfactual editing into a representation-level temporal alignment test.
+
+\subsection{Temporal State Tracking in Language}
+
+Temporal state tracking asks models to track how entities and states change across a text sequence. ProPara~\cite{dalvi2018propara} studies procedural text and asks models to track entity state changes such as location and existence over time. This line of work shows that language understanding often requires maintaining an evolving state of the world, not only classifying a whole paragraph.
+
+Our work is related, but the goal is different. We do not introduce a new state-tracking task or optimize a model for state prediction. Instead, we use known temporal states as an evaluation tool. The question is whether different representation formats preserve intervention locality and temporal alignment when the sequence is changed.
+
+\subsection{Structured Event and Entity Representations}
+
+Structured event and entity representations aim to convert unstructured text into explicit variables, events, and relations. Such structures can make entities, actions, states, and outcomes easier to inspect and compare. Object-centric representation learning has a related motivation: separating observations into meaningful components can improve interpretability and compositional reasoning. Slot Attention~\cite{locatello2020slot} is one example of this idea in visual representation learning.
+
+In language, the relevant components are not visual objects, but entities, events, actions, and states. Our silver representation follows this broader structured-representation idea by extracting explicit temporal state fields from text. However, this paper does not introduce a new extraction model. The contribution is the evaluation: we test whether explicit structured states and decoded latent states behave more locally under intervention than raw dense embeddings.
+
+\subsection{Position of This Work}
+
+Prior probing work often asks whether information is present in a representation. Prior counterfactual evaluation often asks whether model predictions change correctly. Prior temporal state tracking asks whether a model can predict changing states. Prior causal representation learning asks how learned representations relate to causal variables and interventions.
+
+Our work combines these ideas into a representation-level question for sequential language: when a known state variable changes under intervention, does the representation change locally, preserve unrelated variables, and reflect the change at the right timestep? This framing separates three questions that are often conflated: whether information is present, whether it can be decoded, and whether the raw representation itself behaves locally under intervention.
+
+\section{Dataset and Interventions}
+
+\subsection{Dataset Generation Process}
+
+The dataset is an LLM-assisted synthetic benchmark. The original gold examples were generated interactively using ChatGPT and then manually audited sample by sample. We use this synthetic setup because the goal is not to model hotel operations as an application domain, but to create a controlled sequential language environment where state variables, intervention targets, and expected unchanged variables are known.
+
+Each raw gold example contains a short event sequence and a final structured ground-truth state. The event sequence describes a hotel issue over time, such as a guest report, front-desk assignment, staff diagnosis or action, resolution outcome, and guest response. The structured ground truth stores fields such as \texttt{room}, \texttt{issue\_type}, \texttt{issue\_state}, \texttt{resolution\_delay}, \texttt{assigned\_department}, \texttt{root\_cause}, and \texttt{guest\_sentiment}.
+
+The gold intervention dataset was also constructed as an LLM-assisted and manually checked dataset. Each record contains an original sequence, an intervened sequence, the intervention type, direct target variables, expected downstream variables, variables that should remain constant, and the expected intervened ground truth. This structure lets us evaluate not only whether a representation detects that something changed, but also whether it preserves variables that should not change.
+
+The gold temporal dataset extends each original/intervened pair with temporal state trajectories. For each timestep, we store the expected structured state after reading the prefix up to that point. These temporal states are used as the oracle reference for temporal accuracy, intervention locality, and onset alignment.
+
+The silver datasets were generated separately using the OpenAI API. The silver extractor receives the sequence text and outputs structured state fields. These outputs are not manually corrected to match gold labels. Therefore, silver states are treated as noisy extracted structure rather than another copy of the gold labels.
+
+Table~\ref{tab:dataset-provenance} in Appendix~\ref{app:experimental-details} summarizes how each dataset artifact was produced, audited, corrected, and used.
+
+Original and intervened sequences are intentionally similar except for the controlled intervention. This design isolates the intervention effect, but it also creates a possible risk that models or probes may exploit surface regularities in the synthetic text. For this reason, we do not rely only on field decodability. We also evaluate temporal locality, constant preservation, and onset alignment, which test whether representations change the right variables, preserve unrelated variables, and shift at the correct timestep.
+
+\subsection{Sequential Hotel Operational Logs}
+
+We use a synthetic dataset of hotel operational logs. Each example describes a multi-step issue in a hotel, such as an air-conditioning problem, Wi-Fi failure, towel request, billing dispute, or noise complaint. We use a synthetic setting because the goal is not to model hotels specifically, but to create a controlled sequential language environment where the underlying state variables and intervention targets are known.
+
+Each sequence contains a short event trajectory. A typical sequence begins with a guest reporting an issue, followed by assignment to a department, diagnosis or action by staff, and a final outcome such as resolution, delay, or continued dissatisfaction. This gives us a simple but realistic setting for testing temporal state tracking.
+
+The dataset contains 520 intervention examples. For each example, we store an original sequence and an intervened sequence. The intervened sequence is created by applying a controlled change, such as changing the issue type, changing the final state, removing an event, or reordering events.
+
+\subsection{Temporal State Variables}
+
+Each sequence is associated with structured temporal state variables. These variables describe the evolving state of the issue over time. We use seven fields:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{p{0.24\linewidth} p{0.68\linewidth}}
+\toprule
+\textbf{Variable} & \textbf{Meaning} \\
+\midrule
+\texttt{room} & Hotel room associated with the issue. \\
+\texttt{issue\_type} & Issue category, such as air conditioning, Wi-Fi, towels, billing, or noise/security. \\
+\texttt{issue\_state} & Current issue state, such as reported, assigned, in progress, resolved, unresolved, or pending. \\
+\texttt{resolution\_delay} & Whether the issue was handled on time, late, or delayed. \\
+\texttt{assigned\_department} & Responsible department, such as maintenance, IT support, housekeeping, billing, or security. \\
+\texttt{root\_cause} & Inferred cause of the issue when available. \\
+\texttt{guest\_sentiment} & Guest sentiment after the issue, such as satisfied, neutral, or dissatisfied. \\
+\bottomrule
+\end{tabular}
+\caption{Structured temporal state variables used in the synthetic hotel log dataset.}
+\label{tab:state-variables}
+\end{table}
+
+Some variables are mostly static within a sequence, such as \texttt{room} and \texttt{issue\_type}. Other variables are dynamic and may change over time, such as \texttt{issue\_state}, \texttt{resolution\_delay}, and \texttt{guest\_sentiment}. This distinction is important because static variables are easier to extract, while dynamic variables require temporal tracking.
+
+\subsection{Controlled Interventions}
+
+We apply four types of controlled interventions. Each intervention changes the original sequence in a specific way while preserving other information when possible.
+
+Table~\ref{tab:example-intervention} shows a simplified example of a state-change intervention. The original sequence ends with the issue being resolved, while the intervened sequence changes the later events so that the issue remains unresolved. The room and issue type remain the same, but the issue state, resolution delay, and guest sentiment change.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.08\linewidth} p{0.40\linewidth} p{0.40\linewidth}}
+\toprule
+\textbf{Time} & \textbf{Original sequence} & \textbf{Intervened sequence} \\
+\midrule
+$t=1$ & Guest in room 214 reports that the air conditioning is blowing warm air. & Guest in room 214 reports that the air conditioning is blowing warm air. \\
+$t=2$ & Front desk assigns the issue to maintenance. & Front desk assigns the issue to maintenance. \\
+$t=3$ & Maintenance inspects the unit and identifies a clogged filter. & Maintenance inspects the unit and identifies a clogged filter. \\
+$t=4$ & The technician replaces the filter and restores cooling. & The technician cannot complete the repair because a replacement part is unavailable. \\
+$t=5$ & The guest confirms that the room is comfortable. & The guest says the room is still warm and the issue is unresolved. \\
+\bottomrule
+\end{tabular}
+\caption{Example of a state-change intervention. The intervention preserves the room and issue type but changes the later state trajectory.}
+\label{tab:example-intervention}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Variable} & \textbf{Original final state} & \textbf{Intervened final state} \\
+\midrule
+\texttt{room} & 214 & 214 \\
+\texttt{issue\_type} & air conditioning & air conditioning \\
+\texttt{issue\_state} & resolved & unresolved \\
+\texttt{resolution\_delay} & on time & delayed \\
+\texttt{assigned\_department} & maintenance & maintenance \\
+\texttt{guest\_sentiment} & satisfied & dissatisfied \\
+\bottomrule
+\end{tabular}
+\caption{Final state changes for the example intervention. Some variables remain constant, while state-related variables change.}
+\label{tab:example-state-change}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.25\linewidth} p{0.55\linewidth} p{0.12\linewidth}}
+\toprule
+\textbf{Intervention type} & \textbf{Description} & \textbf{Count} \\
+\midrule
+\texttt{issue\_type\_change} & Changes the issue category, such as changing an air-conditioning issue into a Wi-Fi issue. & 135 \\
+\texttt{state\_change} & Changes the issue outcome or state trajectory, such as resolved becoming unresolved. & 136 \\
+\texttt{event\_removal} & Removes an event from the sequence, such as an assignment, diagnosis, or resolution event. & 124 \\
+\texttt{temporal\_reorder} & Reorders events so that the temporal structure of the story changes. & 125 \\
+\bottomrule
+\end{tabular}
+\caption{Controlled intervention types used in the dataset.}
+\label{tab:interventions}
+\end{table}
+
+These interventions allow us to test whether a representation changes in the right place and at the right time. For example, an issue-type change should affect the issue category and related downstream fields, while preserving unrelated information. An event removal should change the state trajectory only when the removed event becomes relevant. A temporal reorder intervention tests whether the representation is sensitive to event order, not only event content.
+
+\subsection{Gold, Silver, and Prefix Datasets}
+
+We construct two structured versions of the data. The gold temporal dataset contains oracle temporal states. These are treated as the reference states for evaluation. The silver temporal dataset contains LLM-extracted temporal states. The silver states are extracted from text and are not manually corrected to match gold labels. This makes silver a noisy but realistic explicit representation.
+
+To evaluate temporal behavior, we convert each sequence into temporal prefixes. A prefix contains all events up to a timestep $t$:
+
+\[
+x_{\leq t} = (x_1, x_2, \ldots, x_t).
+\]
+
+For example, $x_{\leq 1}$ contains only the first event, while $x_{\leq 4}$ contains the first four events. Prefixes allow us to measure when a representation first reflects an intervention.
+
+The final prefix dataset contains 5,522 prefix rows: 2,761 original prefixes and 2,761 intervened prefixes. These prefixes are the main unit for comparing structured states, raw embeddings, and probe-decoded latent states.
+
+\subsection{Dataset Validation}
+
+We validate the dataset at multiple stages. The raw gold dataset contains 520 records with no JSON parse errors, no duplicate sequence identifiers, and no missing sequence identifiers. The five issue types are balanced, with 104 examples each for air conditioning, Wi-Fi, towel/housekeeping, billing/refund, and noise/security.
+
+The gold intervention dataset also contains 520 records. The intervention types are distributed across issue-type change, state change, event removal, and temporal reorder. The validation script reports no hard errors, although it flags 19 temporal-reorder examples as warnings because they do not strongly affect delay, sentiment, or state. We keep these examples because the validation warnings do not indicate schema failure or missing data; they indicate that some reorder interventions may be weaker than others.
+
+The temporal prefix validation confirms 5,522 prefix rows, with 2,761 original prefixes and 2,761 intervened prefixes. It also reports no duplicate prefix identifiers and no validation errors. Prefix counts match the expected build report. These checks do not prove that every label is semantically perfect, but they reduce the risk of basic data integrity errors such as malformed JSON, missing IDs, duplicate prefixes, or mismatched original/intervened prefix counts.
+
+\section{Method}
+
+\subsection{Problem Setup}
+
+Each example is a sequence of text events:
+
+\[
+X = (x_1, x_2, \ldots, x_T),
+\]
+
+where each $x_t$ is one event in the operational log. For each sequence, we also construct temporal prefixes:
+
+\[
+x_{\leq t} = (x_1, x_2, \ldots, x_t).
+\]
+
+Each prefix has an associated structured state:
+
+\[
+z_t = \{z_t^{(1)}, z_t^{(2)}, \ldots, z_t^{(K)}\},
+\]
+
+where each component corresponds to one state variable, such as \texttt{issue\_type}, \texttt{issue\_state}, or \texttt{guest\_sentiment}. In our experiments, $K=7$.
+
+For each original sequence $X$, we create an intervened sequence $X'$. The goal is to test whether a representation changes locally and at the correct time when the intervention changes the underlying state.
+
+We operationalize causal alignment as \emph{intervention-local temporal alignment}. This means that a representation should change in response to known intervention-targeted state changes, preserve variables that should remain constant, and reflect the change at the correct point in the sequence. This operational definition is narrower than full causal representation learning, but it gives a measurable test for whether representations behave consistently under controlled interventions.
+
+\subsection{Representation Types}
+
+We compare four representation types.
+
+\paragraph{Gold structured states.}
+Gold states are oracle temporal states for each prefix. They define the reference state trajectory and are used as the ground truth for evaluation. Gold states provide the upper bound by construction.
+
+\paragraph{Silver structured states.}
+Silver states are LLM-extracted temporal states. The extractor reads the text prefix and outputs the same seven structured fields as the gold representation. These states are not corrected to match the gold labels. Therefore, silver states represent a noisy but explicit structured representation.
+
+\paragraph{Raw latent embeddings.}
+For each prefix $x_{\leq t}$, we compute a dense embedding:
+
+\[
+h_t = f(x_{\leq t}),
+\]
+
+where $f$ is an embedding model. In our experiments, we use \texttt{text-embedding-3-small}. Raw latent embeddings are evaluated using cosine shift and onset alignment.
+
+\paragraph{Probed latent states.}
+To test whether structured variables are present in the embeddings, we train linear probes to decode each state variable from $h_t$. Each variable has a separate probe. The decoded variables are then reconstructed into a full probed temporal state:
+
+\[
+\hat{z}_t = \{\hat{z}_t^{(1)}, \hat{z}_t^{(2)}, \ldots, \hat{z}_t^{(K)}\}.
+\]
+
+To avoid train leakage, we use 5-fold out-of-fold prediction by \texttt{sequence\_id}. Each prefix receives probe predictions from models that were not trained on that sequence.
+
+\subsection{Temporal Accuracy}
+
+For structured representations, we first measure how often the predicted state matches the gold state. For a field $k$ at timestep $t$, a prediction is correct if:
+
+\[
+\hat{z}_t^{(k)} = z_t^{(k)}.
+\]
+
+Temporal accuracy is the fraction of correct field predictions across all prefixes and fields:
+
+\[
+\text{TemporalAccuracy} =
+\frac{
+\sum_{t,k} \mathbf{1}[\hat{z}_t^{(k)} = z_t^{(k)}]
+}{
+\sum_{t,k} 1
+}.
+\]
+
+We report this metric for silver structured states and probed latent states.
+
+\subsection{Intervention Locality Metrics}
+
+For each original and intervened prefix pair, we compare the gold original state $z_t$ and gold intervened state $z'_t$. A field is treated as a target-changing field at timestep $t$ if:
+
+\[
+z_t^{(k)} \neq z_t'^{(k)}.
+\]
+
+A field is treated as a constant field if:
+
+\[
+z_t^{(k)} = z_t'^{(k)}.
+\]
+
+We use three locality metrics.
+
+\paragraph{Target temporal accuracy.}
+For fields that should change according to gold, we check whether the predicted intervened state matches the gold intervened state:
+
+\[
+\text{TargetTemporalAccuracy} =
+\frac{
+\sum_{t,k \in C_t} \mathbf{1}[\hat{z}_t'^{(k)} = z_t'^{(k)}]
+}{
+\sum_{t,k \in C_t} 1
+},
+\]
+
+where $C_t$ is the set of fields changed by the intervention at timestep $t$.
+
+\paragraph{Target change detection.}
+This measures whether the representation detects that a target field changed:
+
+\[
+\text{TargetChangeDetection} =
+\frac{
+\sum_{t,k \in C_t} \mathbf{1}[\hat{z}_t^{(k)} \neq \hat{z}_t'^{(k)}]
+}{
+\sum_{t,k \in C_t} 1
+}.
+\]
+
+\paragraph{Constant preservation.}
+For fields that should remain unchanged, we check whether the representation keeps them stable:
+
+\[
+\text{ConstantPreservation} =
+\frac{
+\sum_{t,k \in U_t} \mathbf{1}[\hat{z}_t^{(k)} = \hat{z}_t'^{(k)}]
+}{
+\sum_{t,k \in U_t} 1
+},
+\]
+
+where $U_t$ is the set of unchanged fields at timestep $t$.
+
+\paragraph{Temporal locality score.}
+Finally, we combine target correctness and constant preservation into a single locality score:
+
+\[
+\text{TemporalLocality} =
+\frac{
+\text{TargetCorrect} + \text{ConstantCorrect}
+}{
+\text{TargetTotal} + \text{ConstantTotal}
+}.
+\]
+
+This score is high when the representation changes variables that should change and preserves variables that should remain constant.
+
+\subsection{Raw Latent Shift}
+
+For raw embeddings, there are no explicit fields to compare. Instead, we measure the cosine distance between the original and intervened prefix embeddings:
+
+\[
+d_t = 1 - \cos(h_t, h_t'),
+\]
+
+where $h_t$ is the embedding of the original prefix and $h_t'$ is the embedding of the intervened prefix.
+
+We report mean cosine distance overall and by intervention type. This tells us how strongly the raw embedding changes when an intervention is applied.
+
+\subsection{Onset Alignment}
+
+Cosine shift alone does not tell us whether the embedding changes at the correct time. Therefore, we also measure onset alignment.
+
+The gold onset is the first timestep where any gold structured field differs between the original and intervened sequence:
+
+\[
+t_{\text{gold}} = \min \{t : z_t \neq z_t'\}.
+\]
+
+The latent onset is the first timestep where cosine distance exceeds a threshold $\tau$:
+
+\[
+t_{\text{latent}} = \min \{t : d_t \geq \tau\}.
+\]
+
+We estimate $\tau$ from prefix pairs where gold indicates no structured change. Specifically, we use:
+
+\[
+\tau = \max(p95, \mu + 3\sigma),
+\]
+
+where $p95$ is the 95th percentile of no-change cosine distances, and $\mu$ and $\sigma$ are their mean and standard deviation.
+
+We then report exact onset alignment, within-one-timestep alignment, miss rate, early rate, and late rate. This measures whether raw latent embeddings shift when the causal state first changes.
+
+Because onset alignment depends on both the distance function and the threshold, we also report bootstrap confidence intervals for onset metrics. We bootstrap over intervention examples and report 95\% confidence intervals for exact onset alignment, within-one-timestep alignment, and miss rate. We also plot mean cosine distance over timesteps for each intervention type to show how raw embedding shift evolves through the sequence.
+
+\subsection{Out-of-Fold Probe Decoding}
+
+To test whether embeddings contain the structured variables, we train supervised probes on the prefix embeddings. We train one classifier per field. Each probe is a logistic regression classifier with standardization.
+
+We split the data by \texttt{sequence\_id} into five folds. For each fold, we train probes on the other four folds and predict the held-out fold. This ensures that every prefix prediction is made by a probe that did not train on that sequence.
+
+The resulting out-of-fold predictions are used in two ways. First, we measure field-level decoding accuracy. Second, we reconstruct full probed temporal states and evaluate them using the same locality metrics as the silver structured states.
+
+This lets us separate two questions:
+
+\begin{enumerate}[leftmargin=*]
+    \item Are structured variables decodable from embeddings?
+    \item Do raw embeddings themselves show clean intervention-local temporal behavior?
+\end{enumerate}
+
+This distinction is central to our analysis.
+
+\subsection{Experimental Details}
+
+All evaluations are performed at the temporal-prefix level unless otherwise stated. The dataset contains 520 intervention examples, 5,522 total prefix rows, and 2,761 original/intervened prefix pairs. The primary embedding model is \texttt{text-embedding-3-small}, and probes are trained using 5-fold out-of-fold prediction by \texttt{sequence\_id}. Additional tabular details are provided in Appendix~\ref{app:experimental-details}.
+
+\FloatBarrier
+
+\section{Results}
+
+The results below compare structured states, raw embeddings, and probe-decoded latent states under the same controlled interventions. The main pattern is that raw embeddings contain useful information, but their raw shift behavior does not show clean intervention-local alignment for all state changes.
+
+\subsection{Silver Structured States Approximate Oracle Temporal States}
+
+We first evaluate whether LLM-extracted silver temporal states approximate the oracle gold temporal states. This is important because silver states are the explicit structured representation extracted from text, but they are not manually corrected to match gold labels.
+
+Across 5,522 prefix rows, silver structured states achieve a prefix temporal accuracy of 0.8607 against gold states. Accuracy is much higher for static fields than for dynamic fields: static field accuracy is 0.9786, while dynamic field accuracy is 0.7723. This shows that explicit variables such as room, issue type, and assigned department are easier to recover than evolving temporal variables such as issue state, resolution delay, root cause, and guest sentiment.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+\textbf{Metric} & \textbf{Silver structured result} \\
+\midrule
+Prefix temporal accuracy & 0.8607 \\
+Static field accuracy & 0.9786 \\
+Dynamic field accuracy & 0.7723 \\
+Target temporal accuracy & 0.7436 \\
+Target change detection accuracy & 0.8330 \\
+Constant temporal preservation accuracy & 0.9468 \\
+Temporal locality score & 0.9087 \\
+\bottomrule
+\end{tabular}
+\caption{Silver structured temporal state performance against oracle gold temporal states.}
+\label{tab:silver-results}
+\end{table}
+
+Field-level results show the same pattern. Silver extraction is perfect for \texttt{room} and \texttt{issue\_type}, and strong for \texttt{assigned\_department} and \texttt{guest\_sentiment}. However, \texttt{root\_cause} is much weaker, which is expected because it is open-ended and evaluated using exact matching.
+
+Despite extraction noise, silver states preserve intervention locality well. The temporal locality score is 0.9087, and constant preservation is 0.9468. This means that silver states usually preserve variables that should remain unchanged while detecting many intervention-related changes.
+
+\subsection{Raw Latent Embeddings Show Uneven Intervention Sensitivity}
+
+We next evaluate raw latent embeddings. For each original and intervened prefix pair, we compute the cosine distance between their embeddings. This measures how much the dense embedding changes under intervention.
+
+The overall mean cosine distance is 0.0870. However, the shift is highly uneven across intervention types. Issue-type changes produce a much larger mean shift of 0.2821, while state changes and event removals produce very small shifts of 0.0110 and 0.0128. Temporal reorder produces a moderate shift of 0.0337.
+
+This result shows that raw embeddings are very sensitive to large semantic changes, such as changing the issue type. But they are much less sensitive to subtle causal state changes or event-removal effects. This already suggests that raw embedding shift is not the same as causal state tracking.
+
+\subsection{Latent Onset Alignment is Weak for State and Event Interventions}
+
+Cosine shift magnitude does not tell us whether the embedding changes at the correct time. We therefore evaluate onset alignment: whether the first significant latent shift occurs at the same timestep where the gold structured state first changes.
+
+Using the threshold estimated from unchanged prefix pairs, raw latent embeddings achieve exact onset alignment of 0.5038 and within-one-timestep alignment of 0.7577. However, this overall result hides a large difference across intervention types.
+
+Issue-type changes achieve perfect exact onset alignment of 1.0000. In contrast, state changes achieve only 0.0809 exact onset alignment, and event removals achieve only 0.1371. Their miss rates are also high. This means the embedding often fails to show a significant shift when the gold causal state first changes.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Intervention type} & \textbf{Exact onset} & \textbf{Within 1} & \textbf{Miss rate} \\
+\midrule
+\texttt{issue\_type\_change} & 1.0000 & 1.0000 & 0.0000 \\
+\texttt{state\_change} & 0.0809 & 0.5294 & 0.4706 \\
+\texttt{event\_removal} & 0.1371 & 0.5242 & 0.4597 \\
+\texttt{temporal\_reorder} & 0.7920 & 0.9760 & 0.0000 \\
+\midrule
+Overall & 0.5038 & 0.7577 & 0.2327 \\
+\bottomrule
+\end{tabular}
+\caption{Raw latent onset alignment by intervention type.}
+\label{tab:latent-onset}
+\end{table}
+
+This is one of the central results. Raw embeddings align well with surface semantic changes, but they do not reliably align with causal state changes or event-removal effects.
+
+\subsection{Threshold Sensitivity Confirms the Same Pattern}
+
+The onset result depends on a cosine-distance threshold. To check whether the conclusion depends on one threshold choice, we evaluate several thresholds: p90, p95, p99, mean plus two standard deviations, mean plus three standard deviations, and mean plus four standard deviations.
+
+As expected, the overall onset scores change with the threshold. Lenient thresholds produce higher exact alignment and lower miss rates, while stricter thresholds produce lower exact alignment and higher miss rates. However, the qualitative pattern remains stable. Issue-type changes remain strong across thresholds, while state changes and event removals remain much weaker and degrade sharply under stricter thresholds.
+
+This shows that the exact numbers depend on the threshold, but the main finding does not: raw embeddings consistently track issue-type changes more reliably than state-change and event-removal interventions.
+
+The bootstrap and timeline analyses below provide an additional check that this pattern is stable and not only an artifact of reporting a single thresholded score.
+
+\subsection{Onset Confidence Intervals and Shift Timelines}
+
+The onset metric depends on a distance threshold, so we also compute 95\% bootstrap confidence intervals over intervention examples. For the primary \texttt{text-embedding-3-small} model, the confidence intervals confirm that the intervention-level pattern is stable. Issue-type changes achieve exact onset alignment of 1.0000 with a confidence interval of [1.0000, 1.0000]. In contrast, state changes achieve only 0.0809 exact onset alignment with a confidence interval of [0.0368, 0.1252], and event removals achieve 0.1371 with a confidence interval of [0.0806, 0.1935]. Thus, even after accounting for sampling uncertainty, state-change and event-removal onsets remain much weaker than issue-type changes.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Intervention type} & \textbf{Exact onset} & \textbf{Within 1} & \textbf{Miss rate} \\
+\midrule
+\texttt{issue\_type\_change} & 1.0000 [1.0000, 1.0000] & 1.0000 [1.0000, 1.0000] & 0.0000 [0.0000, 0.0000] \\
+\texttt{state\_change} & 0.0809 [0.0368, 0.1252] & 0.5294 [0.4485, 0.6176] & 0.4706 [0.3824, 0.5515] \\
+\texttt{event\_removal} & 0.1371 [0.0806, 0.1935] & 0.5242 [0.4355, 0.6129] & 0.4597 [0.3710, 0.5484] \\
+\texttt{temporal\_reorder} & 0.7920 [0.7200, 0.8640] & 0.9760 [0.9440, 1.0000] & 0.0000 [0.0000, 0.0000] \\
+\midrule
+Overall & 0.5038 [0.4615, 0.5481] & 0.7577 [0.7211, 0.7942] & 0.2327 [0.1942, 0.2692] \\
+\bottomrule
+\end{tabular}
+\caption{Bootstrap confidence intervals for raw latent onset alignment using \texttt{text-embedding-3-small}. Intervals are 95\% bootstrap confidence intervals over intervention examples.}
+\label{tab:onset-bootstrap-ci}
+\end{table}
+
+Timeline analysis gives the same interpretation. Figure~\ref{fig:cosine-shift-timeline} shows that issue-type changes produce large cosine shifts from the first timestep, while state-change and event-removal interventions produce much smaller and often delayed shifts. Temporal reorder produces moderate shifts around the reordered portion of the sequence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{openai_3_small_cosine_shift_timeline.png}
+\caption{Mean raw embedding cosine distance over timesteps for \texttt{text-embedding-3-small}. Issue-type changes produce large shifts throughout the sequence, while state-change and event-removal shifts remain small and often delayed.}
+\label{fig:cosine-shift-timeline}
+\end{figure}
+
+The same qualitative pattern appears for \texttt{text-embedding-3-large} and \texttt{all-MiniLM-L6-v2}. Both models preserve perfect onset alignment for issue-type changes, while state-change and event-removal interventions remain weak. For example, state-change exact onset alignment is 0.0221 for \texttt{text-embedding-3-large} and 0.0441 for \texttt{all-MiniLM-L6-v2}. This supports the interpretation that raw embedding geometry is consistently more sensitive to large semantic edits than to subtle causal state changes.
+
+\subsection{Qualitative Examples}
+
+Table~\ref{tab:qualitative-examples} gives two concrete examples of the main pattern: raw embeddings respond well to a large issue-type edit, but miss a subtler state-change onset even when structured states recover the changed variables.
+
+\begin{center}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{0.14\linewidth}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}p{0.22\linewidth}
+    >{\raggedright\arraybackslash}p{0.25\linewidth}
+}
+\toprule
+\textbf{Example} 
+& \textbf{Intervention} 
+& \textbf{Raw embedding} 
+& \textbf{Structured states} \\
+\midrule
+
+\textbf{Issue type}
+&
+Air-conditioning leak $\rightarrow$ duplicate minibar charges.
+
+Gold change: \texttt{issue\_type}: air-conditioning $\rightarrow$ billing/refund.
+&
+Correct onset.
+
+Gold: $t=1$.
+
+Raw: $t=1$.
+
+Shift: $0.3764$.
+&
+Silver and probed states recover \texttt{issue\_type}.  
+
+Constants such as \texttt{issue\_state} and \texttt{guest\_sentiment} remain stable.
+\\
+
+\midrule
+
+\textbf{State change}
+&
+Guest satisfied $\rightarrow$ room still uneven and guest neutral.
+
+Gold changes: \texttt{issue\_state}: resolved $\rightarrow$ partially resolved; \texttt{guest\_sentiment}: satisfied $\rightarrow$ neutral.
+&
+Missed onset.
+
+Gold: $t=5$.
+
+Raw: missed.
+
+Shift: $0.0206$.
+&
+Silver recovers both changed variables and preserves \texttt{room}, \texttt{issue\_type}, and \texttt{assigned\_department}.  
+
+Probed states recover the temporal changes, but room decoding is noisy.
+\\
+
+\bottomrule
+\end{tabularx}
+\captionof{table}{Qualitative examples illustrating the contrast between raw embedding onset behavior and structured state behavior.}
+\label{tab:qualitative-examples}
+\endgroup
+\end{center}
+
+The examples make the aggregate results more concrete. In the issue-type case, the intervention changes the surface meaning of the first event, and raw embedding shift crosses the onset threshold immediately. In the state-change case, most of the prefix remains similar and only the final outcome changes. Raw cosine shift remains below threshold, while structured representations recover the changed temporal variables.
+
+\subsection{Surface Baselines Show Similar Sensitivity to Lexical Change}
+
+To test whether raw embedding shifts are driven by surface text differences, we also evaluate three lexical baselines: TF-IDF cosine distance, token Jaccard distance, and normalized token edit distance. These baselines use the same original/intervened prefix pairs as the embedding analysis.
+
+The surface baselines show the same broad intervention-level pattern as raw embeddings. Issue-type changes produce the largest surface shifts, while state-change and event-removal interventions produce much smaller shifts. For example, TF-IDF cosine distance is 0.6379 for issue-type changes, but only 0.0831 for state changes and 0.0958 for event removals. Token Jaccard and edit distance show the same pattern.
+
+Surface onset alignment is also weak for state-change and event-removal interventions. TF-IDF exact onset alignment is 0.9630 for issue-type changes, but only 0.0735 for state changes and 0.0968 for event removals. This suggests that the raw embedding onset pattern is partly explained by surface edit magnitude: issue-type interventions create large lexical and semantic changes, while state and event interventions are more subtle.
+
+However, this does not remove the main finding. The probe results show that variables such as \texttt{issue\_state} and \texttt{resolution\_delay} are strongly decodable from embeddings. Therefore, the relevant information is present, but it is not exposed as a clean raw embedding shift at the intervention onset.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Metric} & \textbf{Issue type} & \textbf{State change} & \textbf{Event removal} & \textbf{Temporal reorder} \\
+\midrule
+TF-IDF distance & 0.6379 & 0.0831 & 0.0958 & 0.2730 \\
+Jaccard distance & 0.5054 & 0.0885 & 0.0956 & 0.2778 \\
+Token edit distance & 0.4101 & 0.0694 & 0.0791 & 0.2889 \\
+Raw embedding distance & 0.2821 & 0.0110 & 0.0128 & 0.0337 \\
+\bottomrule
+\end{tabular}
+\caption{Surface text similarity baselines compared with raw embedding distance. Issue-type interventions produce much larger surface shifts than state-change and event-removal interventions, matching the broad pattern seen in raw embedding shifts.}
+\label{tab:surface-baseline-shift}
+\end{table}
+
+\subsection{Embedding Model Robustness}
+
+To test whether the raw latent findings depend on a single embedding model, we repeat the cosine-shift and onset-alignment analysis with three embedding models: \texttt{text-embedding-3-small}, \texttt{text-embedding-3-large}, and the open-source \texttt{all-MiniLM-L6-v2} sentence-transformer model.
+
+All three models show the same qualitative intervention-level pattern. Issue-type changes produce the largest embedding shifts and achieve perfect exact onset alignment across all models. In contrast, state-change and event-removal interventions produce much smaller shifts and weak exact onset alignment. For example, state-change exact onset alignment is 0.0809 for \texttt{text-embedding-3-small}, 0.0221 for \texttt{text-embedding-3-large}, and 0.0441 for \texttt{all-MiniLM-L6-v2}. Event-removal exact onset alignment is similarly weak across models.
+
+These results suggest that the weak raw onset alignment for subtle causal state and event interventions is not specific to one embedding model or provider. The pattern appears across both OpenAI embeddings and an open-source sentence embedding model.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Metric} & \textbf{OpenAI small} & \textbf{OpenAI large} & \textbf{MiniLM} \\
+\midrule
+Issue-type mean distance & 0.2821 & 0.2691 & 0.4548 \\
+State-change mean distance & 0.0110 & 0.0073 & 0.0065 \\
+Event-removal mean distance & 0.0128 & 0.0095 & 0.0087 \\
+Temporal-reorder mean distance & 0.0337 & 0.0294 & 0.0333 \\
+\midrule
+Overall exact onset & 0.5038 & 0.5058 & 0.4865 \\
+Issue-type exact onset & 1.0000 & 1.0000 & 1.0000 \\
+State-change exact onset & 0.0809 & 0.0221 & 0.0441 \\
+Event-removal exact onset & 0.1371 & 0.1532 & 0.1452 \\
+Temporal-reorder exact onset & 0.7920 & 0.8480 & 0.7520 \\
+\bottomrule
+\end{tabular}
+\caption{Embedding model robustness. Across OpenAI and open-source embedding models, raw embeddings consistently track issue-type changes strongly but show weak onset alignment for state-change and event-removal interventions.}
+\label{tab:embedding-model-robustness}
+\end{table}
+
+\subsection{Out-of-Fold Probed Latent States Recover Strong Locality}
+
+The probed latent setting should be interpreted differently from the raw embedding setting. Probes are supervised decoders trained with gold labels, so they can reveal information that is present in embeddings but not directly visible in raw embedding geometry. Therefore, high probed locality does not mean that the raw embedding space is naturally causally organized. Instead, it tests whether structured state information is recoverable from embeddings under supervised decoding.
+
+The raw embedding results raise an important question: do embeddings fail because they do not contain the relevant state information, or because the information is not exposed cleanly in raw embedding geometry?
+
+To answer this, we train out-of-fold probes to decode structured variables from embeddings. Each prefix receives predictions from probes trained on other sequences. This gives full-dataset predictions without training on the same sequence being evaluated.
+
+Out-of-fold probed states achieve an overall state accuracy of 0.7898. Dynamic field accuracy is 0.8657. The probes decode \texttt{issue\_state} with accuracy 0.9082 and \texttt{resolution\_delay} with accuracy 0.9178. This shows that important temporal state variables are present in the embeddings.
+
+Room accuracy is low because room is a high-cardinality label and many room labels are unseen across folds. Root cause is also difficult because it is open-ended and high-cardinality. The most important result is that temporal variables such as \texttt{issue\_state} and \texttt{resolution\_delay} are strongly decodable.
+
+When reconstructed into full structured states, out-of-fold probed latent states achieve strong locality. Their temporal locality score is 0.9175, target change detection is 0.9354, and constant preservation is 0.9393.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+\textbf{Metric} & \textbf{OOF probed latent result} \\
+\midrule
+Overall state accuracy & 0.7898 \\
+Target temporal accuracy & 0.8231 \\
+Target change detection accuracy & 0.9354 \\
+Constant temporal preservation accuracy & 0.9393 \\
+Temporal locality score & 0.9175 \\
+\bottomrule
+\end{tabular}
+\caption{Out-of-fold probed latent state accuracy and locality.}
+\label{tab:oof-probed-locality}
+\end{table}
+
+This result is important. It shows that causal state information is present in the embeddings, but raw embedding geometry does not expose that information as clean intervention-local temporal shifts. Once embeddings are decoded into explicit variables, the decoded state representation can be evaluated with locality metrics and shows much stronger intervention-local behavior than raw cosine shifts. 
+
+\paragraph{Probe control baseline.}
+To test whether probe performance reflects real structure rather than label imbalance or probe artifacts, we compare the real out-of-fold probes against majority-class and shuffled-label controls. In the shuffled-label control, labels are randomly permuted within each training fold while embeddings, folds, and model class remain unchanged. Real probes substantially outperform both controls. Overall real probe accuracy is 0.7898, compared with 0.3689 for the majority baseline and 0.2087 for shuffled-label probes. The gap is especially large for temporal variables: \texttt{issue\_state} reaches 0.9082 with the real probe but only 0.1710 with shuffled labels, while \texttt{resolution\_delay} reaches 0.9178 with the real probe but only 0.3119 with shuffled labels. This suggests that the probes recover meaningful information from embeddings rather than only exploiting class imbalance or random dataset artifacts.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Field} & \textbf{Real OOF probe} & \textbf{Majority} & \textbf{Shuffled-label} \\
+\midrule
+\texttt{issue\_type} & 1.0000 & 0.2568 & 0.2003 \\
+\texttt{issue\_state} & 0.9082 & 0.2246 & 0.1710 \\
+\texttt{resolution\_delay} & 0.9178 & 0.6235 & 0.3119 \\
+\texttt{assigned\_department} & 0.9815 & 0.2188 & 0.1699 \\
+\texttt{guest\_sentiment} & 0.9951 & 0.8549 & 0.5735 \\
+\bottomrule
+\end{tabular}
+\caption{Probe control baselines. Real out-of-fold probes substantially outperform majority-class and shuffled-label controls, suggesting that the probe results are not explained only by class imbalance or random label artifacts.}
+\label{tab:probe-control-baseline}
+\end{table}
+
+These controls strengthen the decodability result, but they do not remove the distinction between decodability and raw intervention-local alignment. The controls show that probes learn meaningful embedding-label relationships rather than random label artifacts. They do not show that the raw embedding geometry itself changes locally under intervention. 
+
+\paragraph{Probed latent robustness across embedding models.}
+We also repeat the out-of-fold probe decoding and locality evaluation for \texttt{text-embedding-3-large} and the open-source \texttt{all-MiniLM-L6-v2} model. The larger OpenAI embedding performs similarly to \texttt{text-embedding-3-small}, with temporal locality increasing from 0.9175 to 0.9211. MiniLM is weaker, with temporal locality of 0.8725, but still decodes several structured variables well, including \texttt{issue\_state} at 0.7899 and \texttt{resolution\_delay} at 0.8316. This suggests that the decodability result is not limited to a single embedding model, although model quality affects decoding strength.
+
+\subsection{Decodability Does Not Imply Raw Intervention-Local Alignment}
+
+The strongest contrast appears when we compare raw latent onset alignment with probe decodability. For state-related variables, the embeddings contain the relevant information, but raw embedding shifts do not align well with the timestep where the causal state changes.
+
+For example, \texttt{issue\_state} is decoded from embeddings with out-of-fold accuracy 0.9082. However, raw latent embeddings achieve only 0.0809 exact onset alignment for \texttt{state\_change} interventions. Similarly, \texttt{resolution\_delay} is decoded with accuracy 0.9178, while raw latent shifts remain weak for causal state and event-removal interventions.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.28\linewidth} p{0.25\linewidth} p{0.25\linewidth}}
+\toprule
+\textbf{Question} & \textbf{Result} & \textbf{Interpretation} \\
+\midrule
+Can embeddings decode issue type? & Probe accuracy = 1.0000 & Surface semantic information is strongly encoded. \\
+Do embeddings align with issue-type changes? & Exact onset = 1.0000 & Raw embedding geometry tracks large semantic changes well. \\
+Can embeddings decode issue state? & Probe accuracy = 0.9082 & Temporal state information is present. \\
+Do embeddings shift at state-change onset? & Exact onset = 0.0809 & Raw embedding geometry does not expose state changes cleanly. \\
+Can embeddings decode resolution delay? & Probe accuracy = 0.9178 & Delay information is present. \\
+Do embeddings shift at event-removal onset? & Exact onset = 0.1371 & Event-dependency changes are often missed or delayed. \\
+\bottomrule
+\end{tabular}
+\caption{Key contrast between decodability and raw intervention-local alignment. Embeddings contain several structured variables, but raw embedding shifts do not always align with causal intervention onsets.}
+\label{tab:decodability-vs-alignment}
+\end{table}
+
+This contrast supports the main claim: a variable can be recoverable from a representation without the raw representation behaving like that variable under intervention. In our setting, embeddings encode temporal state information, but explicit structured states or supervised decoded states are needed to expose that information as local and temporally interpretable behavior.
+
+\subsection{Summary of Representation Comparison}
+
+Table~\ref{tab:representation-summary} summarizes the main comparison.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.28\linewidth} p{0.28\linewidth} p{0.30\linewidth}}
+\toprule
+\textbf{Representation} & \textbf{Main result} & \textbf{Interpretation} \\
+\midrule
+Gold structured states & Oracle reference & Upper bound by construction. \\
+Silver structured states & Locality = 0.9087 & Noisy but explicit structure preserves locality strongly. \\
+Raw latent embeddings & Exact onset = 0.5038 & Raw geometry aligns unevenly, especially weak for state/event changes. \\
+OOF probed latent states & Locality = 0.9175 & Decoded latent variables preserve locality strongly. \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the main representation-level findings.}
+\label{tab:representation-summary}
+\end{table}
+
+Overall, the results support a refined claim. Dense embeddings do encode many relevant state variables. However, raw embedding geometry does not expose those variables as clean, intervention-local temporal dynamics. Explicit structured states and supervised decoded states make the causal variables more measurable, local, and temporally interpretable.
+
+\section{Discussion}
+
+\subsection{What the Results Show}
+
+The results show that raw embedding behavior depends strongly on the type of intervention. Issue-type changes produce large semantic and lexical changes, and raw embeddings detect them reliably. In contrast, state-change and event-removal interventions often preserve much of the same text while changing the underlying state trajectory. These interventions produce much smaller cosine shifts and weaker onset alignment.
+
+This pattern does not mean that embeddings lack state information. Rather, it shows that raw cosine geometry is a limited diagnostic for subtle temporal state changes. The strongest evidence for this distinction comes from the probe results, discussed below.
+
+\subsection{Why Surface Change Matters}
+
+The surface baselines show that raw embedding distance partly follows surface edit magnitude. Issue-type changes create large lexical and semantic edits, while state-change and event-removal interventions are more subtle. This explains why raw embedding shifts are much larger for issue-type interventions.
+
+This strengthens the interpretation rather than weakening it. In sequential settings, an important state change can be expressed with a small textual edit. A representation may therefore encode the state while still showing only a small raw distance shift.
+
+\subsection{What Structured States Add}
+
+Explicit structured states make the relevant variables visible. Instead of representing the whole prefix as one dense vector, a structured state separates fields such as \texttt{issue\_type}, \texttt{issue\_state}, \texttt{resolution\_delay}, and \texttt{guest\_sentiment}. This makes it possible to ask whether the right variables changed and whether unrelated variables stayed fixed.
+
+The silver structured states are noisy, but they still preserve locality well, with a temporal locality score of 0.9087. This suggests that even imperfect structure can be useful for evaluating intervention behavior. The benefit is not that structure contains information that embeddings completely lack. Rather, structure makes the information easier to inspect, compare, and evaluate under intervention.
+
+\subsection{How to Interpret Probed Latent States}
+
+The probed latent results should be interpreted carefully. The probes are supervised decoders trained using gold labels. They show that temporal state information is recoverable from embeddings, but they do not show that raw embedding space is itself causally organized.
+
+This distinction matters because probed latent states and silver structured states are not identical settings. Silver states are extracted from text without gold-label supervision. Probed states are learned from labeled examples. Therefore, probed latent locality should not be treated as direct evidence that raw embeddings are intervention-local.
+
+The correct interpretation is narrower: embeddings contain recoverable temporal state information, and supervised decoding can expose that information as explicit variables. When reconstructed into structured states, the out-of-fold probed latent representation reaches temporal locality of 0.9175. However, this is a property of the decoded representation, not a guarantee that raw embedding geometry changes locally under intervention.
+
+The majority and shuffled-label controls support the decodability result by showing that probes are not merely exploiting class imbalance or random label artifacts. They do not remove the main caveat: probe success demonstrates recoverability, not natural causal organization of the raw vector space.
+
+\subsection{Limitations}
+
+Our use of the term \emph{causal alignment} is operational and limited to controlled interventions. Throughout the paper, the intended meaning is intervention-local alignment under known controlled edits, not full causal discovery. We do not claim to recover true causal mechanisms or solve causal representation learning in the full sense. We evaluate whether representations respond locally and temporally to known input-level interventions in a controlled setting.
+
+The dataset is synthetic and LLM-assisted. The gold examples were generated interactively, manually checked, and validated with scripts. This gives us control over intervention targets and temporal states, but it may also introduce stylistic regularities. The results should therefore be read as evidence from a controlled benchmark, not as proof that the same patterns will hold unchanged in natural operational logs.
+
+The domain is also narrow. Hotel operational events are useful because they provide clear entities, events, and state changes, but future work should test similar evaluations in other sequential domains, such as medical timelines, customer support conversations, legal case histories, and scientific process descriptions.
+
+The silver structured states depend on LLM extraction quality. Static fields such as room and issue type are easier to extract than open-ended fields such as root cause. Better extraction methods, semantic matching for open-ended labels, or human-written annotations could improve this part of the evaluation.
+
+The raw latent analysis uses distance-based diagnostics such as cosine shift and onset alignment. These are useful for measuring raw embedding geometry, but they do not exhaust all possible ways that information could be represented. Other analyses, such as learned change detectors, directional probes, activation-level representations, or hidden-state methods, may reveal additional structure.
+
+Finally, probe decoding uses supervised labels. This is useful for testing whether information is present, but it is not unsupervised causal discovery. The probe results should be interpreted as evidence of decodability, not as proof that raw embeddings are causally aligned.
+
+\subsection{Implications}
+
+The main implication is that representation evaluation should separate three questions:
+
+\begin{enumerate}
+    \item Is the relevant information present?
+    \item Can the information be decoded into explicit variables?
+    \item Does the representation itself change locally and at the correct time under intervention?
+\end{enumerate}
+
+These questions can have different answers. In our setting, embeddings contain temporal state information and support strong supervised decoding, but raw embedding shifts do not always align with causal state changes. This suggests that probe accuracy or downstream task performance alone can miss an important failure mode.
+
+For sequential language systems, intervention-based evaluation provides a stricter test. It asks not only whether a model can represent a state, but whether its representation behaves consistently when that state is changed.
+
+\section{Conclusion}
+
+We evaluated whether sequential language representations respond locally and temporally to controlled interventions. Using synthetic hotel operational logs with known temporal state variables, we compared oracle structured states, LLM-extracted silver states, raw latent embeddings, and out-of-fold probe-decoded latent states.
+
+The results show a consistent distinction between recoverable information and raw intervention-local behavior. Raw embeddings respond strongly to large semantic edits, especially issue-type changes, but show weak onset alignment for state-change and event-removal interventions. Surface baselines, confidence intervals, timeline plots, and multiple embedding models support the same pattern.
+
+At the same time, supervised probes recover important temporal variables from the embeddings, including \texttt{issue\_state} and \texttt{resolution\_delay}. This shows that the relevant state information is present, but not exposed as a clean local shift in raw embedding geometry.
+
+The main conclusion is that decodability is not the same as intervention-local alignment under controlled edits. In sequential language settings, representation evaluation should ask not only whether a variable can be recovered, but also whether the representation changes at the right time and preserves unrelated variables under intervention.
+
+\paragraph{Data and Code Availability.}
+
+The code, generated datasets, prompts, validation scripts, evaluation scripts, and experiment outputs will be released publicly with the preprint. The release will include the gold temporal state dataset, intervention pairs, silver extracted states, prefix-level metadata, probe training and evaluation code, and scripts for reproducing the main tables and figures.
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{table}{0}
+
+\section{Additional Experimental Details}
+\label{app:experimental-details}
+
+\FloatBarrier
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.28\linewidth} p{0.58\linewidth}}
+\toprule
+\textbf{Representation} & \textbf{Description} \\
+\midrule
+Gold structured states & Oracle temporal state labels used as reference. \\
+Silver structured states & LLM-extracted structured states from text. \\
+Raw latent embeddings & Dense prefix embeddings without explicit variables. \\
+Probed latent states & Structured variables decoded from embeddings using out-of-fold probes. \\
+\bottomrule
+\end{tabular}
+\caption{Representation types compared in the evaluation.}
+\label{tab:representations}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.27\linewidth} p{0.48\linewidth} p{0.16\linewidth}}
+\toprule
+\textbf{Metric} & \textbf{What it measures} & \textbf{Used for} \\
+\midrule
+Temporal accuracy & Whether a predicted structured state matches the gold state at each prefix. & Silver, probed latent \\
+Target temporal accuracy & Whether changed fields match the gold intervened state. & Silver, probed latent \\
+Target change detection & Whether the representation detects that a target field changed. & Silver, probed latent \\
+Constant preservation & Whether unchanged fields remain stable after intervention. & Silver, probed latent \\
+Temporal locality score & Combined score for changing target fields and preserving constant fields. & Silver, probed latent \\
+Cosine distance & Magnitude of raw embedding shift between original and intervened prefixes. & Raw latent \\
+Onset alignment & Whether the first significant raw embedding shift occurs when the gold state first changes. & Raw latent \\
+Probe accuracy & Whether structured variables can be decoded from embeddings. & Probed latent \\
+\bottomrule
+\end{tabular}
+\caption{Summary of evaluation metrics. Structured representations are evaluated with explicit variable-level metrics, while raw embeddings are evaluated with cosine shift and onset alignment.}
+\label{tab:metrics-summary}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{0.35\linewidth} p{0.52\linewidth}}
+\toprule
+\textbf{Component} & \textbf{Setting} \\
+\midrule
+Domain & Synthetic hotel operational logs \\
+Number of intervention examples & 520 \\
+Prefix rows & 5,522 total prefixes \\
+Original/intervened prefix pairs & 2,761 pairs \\
+State variables & 7 fields: \texttt{room}, \texttt{issue\_type}, \texttt{issue\_state}, \texttt{resolution\_delay}, \texttt{assigned\_department}, \texttt{root\_cause}, \texttt{guest\_sentiment} \\
+Intervention types & \texttt{issue\_type\_change}, \texttt{state\_change}, \texttt{event\_removal}, \texttt{temporal\_reorder} \\
+Primary embedding model & \texttt{text-embedding-3-small} \\
+Primary embedding dimension & 1,536 \\
+Additional embedding models & \texttt{text-embedding-3-large}, \texttt{all-MiniLM-L6-v2} \\
+Raw latent metric & Cosine distance and onset alignment \\
+Probe setup & 5-fold out-of-fold prediction by \texttt{sequence\_id} \\
+Probe model & Logistic regression with standardized embeddings \\
+Silver representation & LLM-extracted structured temporal states \\
+Gold representation & Oracle structured temporal states \\
+\bottomrule
+\end{tabular}
+\caption{Main experimental details.}
+\label{tab:experimental-details}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+\textbf{Field} & \textbf{Silver accuracy} \\
+\midrule
+\texttt{room} & 1.0000 \\
+\texttt{issue\_type} & 1.0000 \\
+\texttt{issue\_state} & 0.8356 \\
+\texttt{resolution\_delay} & 0.8272 \\
+\texttt{assigned\_department} & 0.9357 \\
+\texttt{root\_cause} & 0.4853 \\
+\texttt{guest\_sentiment} & 0.9411 \\
+\bottomrule
+\end{tabular}
+\caption{Field-level silver temporal state accuracy.}
+\label{tab:silver-field-results}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+\textbf{Intervention type} & \textbf{Mean cosine distance} \\
+\midrule
+\texttt{issue\_type\_change} & 0.2821 \\
+\texttt{state\_change} & 0.0110 \\
+\texttt{event\_removal} & 0.0128 \\
+\texttt{temporal\_reorder} & 0.0337 \\
+\midrule
+Overall & 0.0870 \\
+\bottomrule
+\end{tabular}
+\caption{Raw latent embedding shift by intervention type.}
+\label{tab:latent-shift}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Threshold} & \textbf{Exact onset} & \textbf{Within 1} & \textbf{Miss rate} \\
+\midrule
+p90 & 0.7519 & 0.9673 & 0.0250 \\
+p95 & 0.5692 & 0.8327 & 0.1558 \\
+p99 & 0.3808 & 0.5712 & 0.4115 \\
+mean + 2std & 0.6096 & 0.9000 & 0.0904 \\
+mean + 3std & 0.5038 & 0.7577 & 0.2327 \\
+mean + 4std & 0.3981 & 0.5942 & 0.3865 \\
+\bottomrule
+\end{tabular}
+\caption{Threshold sensitivity for raw latent onset alignment.}
+\label{tab:threshold-sensitivity}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+\textbf{Field} & \textbf{OOF probe accuracy} \\
+\midrule
+\texttt{room} & 0.0844 \\
+\texttt{issue\_type} & 1.0000 \\
+\texttt{issue\_state} & 0.9082 \\
+\texttt{resolution\_delay} & 0.9178 \\
+\texttt{assigned\_department} & 0.9815 \\
+\texttt{root\_cause} & 0.6418 \\
+\texttt{guest\_sentiment} & 0.9951 \\
+\bottomrule
+\end{tabular}
+\caption{Out-of-fold probe decoding accuracy by field.}
+\label{tab:oof-probe-field}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Metric} & \textbf{OpenAI small} & \textbf{OpenAI large} & \textbf{MiniLM} \\
+\midrule
+Overall state accuracy & 0.7898 & 0.7916 & 0.7443 \\
+Dynamic field accuracy & 0.8657 & 0.8677 & 0.7917 \\
+\texttt{issue\_state} accuracy & 0.9082 & 0.9125 & 0.7899 \\
+\texttt{resolution\_delay} accuracy & 0.9178 & 0.9203 & 0.8316 \\
+Target change detection & 0.9354 & 0.9384 & 0.8013 \\
+Constant preservation & 0.9393 & 0.9435 & 0.9102 \\
+Temporal locality score & 0.9175 & 0.9211 & 0.8725 \\
+\bottomrule
+\end{tabular}
+\caption{Out-of-fold probed latent robustness across embedding models. OpenAI embeddings perform similarly, while MiniLM is weaker but still preserves meaningful structured state information.}
+\label{tab:probed-latent-model-robustness}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}p{0.18\linewidth}
+    >{\raggedright\arraybackslash}p{0.20\linewidth}
+    >{\raggedright\arraybackslash}p{0.16\linewidth}
+    >{\raggedright\arraybackslash}p{0.13\linewidth}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Artifact} 
+& \textbf{Produced by} 
+& \textbf{Manually audited?} 
+& \textbf{Corrected?} 
+& \textbf{Used for} \\
+\midrule
+
+Raw gold sequences
+& ChatGPT-assisted interactive generation
+& Yes, sample by sample
+& Yes, during construction
+& Base hotel event sequences and final structured ground-truth states. \\
+
+Gold intervention dataset
+& ChatGPT-assisted interactive generation with manual checking
+& Yes, sample by sample
+& Yes, during construction
+& Original/intervened sequence pairs, intervention types, target variables, downstream variables, and constant variables. \\
+
+Gold temporal states
+& ChatGPT-assisted temporal state construction with validation scripts
+& Yes, sample by sample
+& Yes, during construction
+& Oracle temporal state trajectories used as the reference for temporal accuracy, locality, and onset alignment. \\
+
+Silver structured states
+& OpenAI API extraction from sequence text
+& No manual correction after extraction
+& No
+& Noisy LLM-extracted structured representation compared against gold states. \\
+
+Temporal prefix dataset
+& Deterministic build scripts
+& Validated by scripts
+& Rebuilt if validation failed
+& Prefix-level original/intervened examples used for embeddings, onset analysis, and probe evaluation. \\
+
+Embedding and probe outputs
+& Embedding APIs and evaluation scripts
+& Validated by row-count and consistency checks
+& No manual correction
+& Raw latent shift analysis, out-of-fold probe decoding, and representation-level comparison. \\
+
+\bottomrule
+\end{tabularx}
+\caption{Dataset provenance and usage. Gold artifacts are LLM-assisted but manually audited during construction, while silver states are generated separately and left uncorrected to represent noisy extracted structure. Prefixes, embeddings, and probe outputs are produced by deterministic scripts and validation checks.}
+\label{tab:dataset-provenance}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,60 @@
+{
+  "input_path": "data/raw/raw_gold_dataset.jsonl",
+  "total_records": 520,
+  "json_parse_errors_count": 0,
+  "json_parse_errors": [],
+  "duplicate_sequence_ids_count": 0,
+  "duplicate_sequence_ids": [],
+  "id_min": 1,
+  "id_max": 520,
+  "missing_ids_count": 0,
+  "missing_ids": [],
+  "counts": {
+    "issue_type": {
+      "air_conditioning": 104,
+      "wifi": 104,
+      "housekeeping_towel": 104,
+      "billing_refund": 104,
+      "noise_security": 104
+    },
+    "issue_state": {
+      "resolved": 355,
+      "partially_resolved": 84,
+      "pending": 39,
+      "unresolved": 42
+    },
+    "resolution_delay": {
+      "on_time": 284,
+      "late": 132,
+      "delayed": 104
+    },
+    "assigned_department": {
+      "maintenance": 104,
+      "it_support": 104,
+      "housekeeping": 104,
+      "billing": 104,
+      "security": 104
+    },
+    "guest_sentiment": {
+      "satisfied": 263,
+      "dissatisfied": 170,
+      "neutral": 87
+    },
+    "state_delay_sentiment_combos": {
+      "('resolved', 'on_time', 'satisfied')": 263,
+      "('resolved', 'late', 'dissatisfied')": 71,
+      "('partially_resolved', 'on_time', 'neutral')": 21,
+      "('partially_resolved', 'delayed', 'neutral')": 17,
+      "('partially_resolved', 'delayed', 'dissatisfied')": 6,
+      "('pending', 'delayed', 'dissatisfied')": 39,
+      "('unresolved', 'delayed', 'dissatisfied')": 42,
+      "('resolved', 'late', 'neutral')": 21,
+      "('partially_resolved', 'late', 'neutral')": 28,
+      "('partially_resolved', 'late', 'dissatisfied')": 12
+    }
+  },
+  "validation_errors_count": 0,
+  "validation_error_type_counts": {},
+  "validation_errors": [],
+  "passed": true
+}

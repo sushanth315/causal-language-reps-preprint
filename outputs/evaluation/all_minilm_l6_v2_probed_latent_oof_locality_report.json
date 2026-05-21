@@ -1,0 +1,115 @@
+{
+  "embeddings_path": "data/processed/gold_temporal_prefix_embeddings_all_minilm_l6_v2.jsonl",
+  "name": "all_minilm_l6_v2",
+  "random_seed": 42,
+  "num_folds": 5,
+  "embedding_rows": 5522,
+  "embedding_dim_counts": {
+    "384": 5522
+  },
+  "embedding_model_counts": {
+    "sentence-transformers/all-MiniLM-L6-v2": 5522
+  },
+  "field_predictions": 38654,
+  "reconstructed_prefix_states": 5522,
+  "prefix_state_count_match": true,
+  "state_accuracy": {
+    "num_field_prediction_rows": 38654,
+    "overall_accuracy": 0.7443214156361566,
+    "static_field_accuracy": 0.6810938065918145,
+    "dynamic_field_accuracy": 0.7917421224194132,
+    "overall_macro_f1": 0.6354890122202163,
+    "static_macro_f1": 0.671580607157701,
+    "dynamic_macro_f1": 0.6084203160171027,
+    "field_accuracy": {
+      "assigned_department": 0.9730170228178197,
+      "guest_sentiment": 0.9353495110467221,
+      "issue_state": 0.7899311843534951,
+      "issue_type": 1.0,
+      "resolution_delay": 0.8315827598696125,
+      "room": 0.07026439695762404,
+      "root_cause": 0.6101050344078233
+    },
+    "field_balanced_accuracy": {
+      "assigned_department": 0.9768496134347674,
+      "guest_sentiment": 0.8949969818427738,
+      "issue_state": 0.7372043351642162,
+      "issue_type": 1.0,
+      "resolution_delay": 0.7452106703116198,
+      "room": 0.04475331995756832,
+      "root_cause": 0.1711378577995817
+    },
+    "field_macro_f1": {
+      "assigned_department": 0.9759778873283537,
+      "guest_sentiment": 0.8398330510815647,
+      "issue_state": 0.7259199349719276,
+      "issue_type": 1.0,
+      "resolution_delay": 0.7288208388519543,
+      "room": 0.03876393414474914,
+      "root_cause": 0.13910743916296406
+    },
+    "field_rows": {
+      "assigned_department": 5522,
+      "guest_sentiment": 5522,
+      "issue_state": 5522,
+      "issue_type": 5522,
+      "resolution_delay": 5522,
+      "room": 5522,
+      "root_cause": 5522
+    }
+  },
+  "locality": {
+    "num_rows": 19327,
+    "target_rows": 3623,
+    "constant_rows": 15704,
+    "target_temporal_accuracy": 0.7090808722053547,
+    "target_change_detection_accuracy": 0.8012696660226332,
+    "constant_temporal_preservation_accuracy": 0.9102139582272033,
+    "temporal_locality_score": 0.8725099601593626,
+    "prefix_pairs": 2761,
+    "missing_pairs": 0,
+    "by_intervention_type": {
+      "event_removal": {
+        "num_rows": 4599,
+        "target_rows": 579,
+        "constant_rows": 4020,
+        "target_temporal_accuracy": 0.6753022452504318,
+        "target_change_detection_accuracy": 0.6010362694300518,
+        "constant_temporal_preservation_accuracy": 0.9736318407960199,
+        "temporal_locality_score": 0.9360730593607306
+      },
+      "issue_type_change": {
+        "num_rows": 4998,
+        "target_rows": 1735,
+        "constant_rows": 3263,
+        "target_temporal_accuracy": 0.7971181556195965,
+        "target_change_detection_accuracy": 0.9976945244956772,
+        "constant_temporal_preservation_accuracy": 0.7155991418939626,
+        "temporal_locality_score": 0.7438975590236094
+      },
+      "state_change": {
+        "num_rows": 5103,
+        "target_rows": 547,
+        "constant_rows": 4556,
+        "target_temporal_accuracy": 0.6325411334552102,
+        "target_change_detection_accuracy": 0.5740402193784278,
+        "constant_temporal_preservation_accuracy": 0.9738805970149254,
+        "temporal_locality_score": 0.937291789143641
+      },
+      "temporal_reorder": {
+        "num_rows": 4627,
+        "target_rows": 762,
+        "constant_rows": 3865,
+        "target_temporal_accuracy": 0.589238845144357,
+        "target_change_detection_accuracy": 0.6692913385826772,
+        "constant_temporal_preservation_accuracy": 0.9335058214747736,
+        "temporal_locality_score": 0.8768100280959585
+      }
+    }
+  },
+  "outputs": {
+    "field_predictions": "outputs/evaluation/all_minilm_l6_v2_probed_latent_oof_field_predictions.jsonl",
+    "prefix_states": "outputs/evaluation/all_minilm_l6_v2_probed_latent_oof_prefix_states.jsonl",
+    "locality_rows": "outputs/evaluation/all_minilm_l6_v2_probed_latent_oof_locality_rows.jsonl"
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "input_shift_path": "outputs/evaluation/latent_temporal_shifts.jsonl",
+  "thresholds": {
+    "p90": 0.015473503717958238,
+    "p95": 0.028484168324623298,
+    "p99": 0.04644160139603558,
+    "mean_plus_2std": 0.023710127110299132,
+    "mean_plus_3std": 0.03375823341672948,
+    "mean_plus_4std": 0.04380633972315983,
+    "chosen_original_rule_max_p95_mean3std": 0.03375823341672948
+  },
+  "results": [
+    {
+      "threshold_name": "p90",
+      "threshold_value": 0.015473503717958238,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 391,
+          "late": 90,
+          "early": 26,
+          "missed": 13
+        },
+        "exact_alignment_accuracy": 0.7519230769230769,
+        "within_1_accuracy": 0.9673076923076923,
+        "within_2_accuracy": 0.9692307692307692,
+        "miss_rate": 0.025,
+        "early_rate": 0.05,
+        "late_rate": 0.17307692307692307,
+        "mean_abs_onset_error": 0.24260355029585798,
+        "median_abs_onset_error": 0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "late": 36,
+            "exact": 79,
+            "missed": 6,
+            "early": 3
+          },
+          "exact_alignment_accuracy": 0.6370967741935484,
+          "within_1_accuracy": 0.9516129032258065,
+          "within_2_accuracy": 0.9516129032258065,
+          "miss_rate": 0.04838709677419355,
+          "early_rate": 0.024193548387096774,
+          "late_rate": 0.2903225806451613,
+          "mean_abs_onset_error": 0.3305084745762712,
+          "median_abs_onset_error": 0.0
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "exact": 64,
+            "late": 52,
+            "missed": 7,
+            "early": 13
+          },
+          "exact_alignment_accuracy": 0.47058823529411764,
+          "within_1_accuracy": 0.9485294117647058,
+          "within_2_accuracy": 0.9485294117647058,
+          "miss_rate": 0.051470588235294115,
+          "early_rate": 0.09558823529411764,
+          "late_rate": 0.38235294117647056,
+          "mean_abs_onset_error": 0.5038759689922481,
+          "median_abs_onset_error": 1
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "exact": 113,
+            "early": 10,
+            "late": 2
+          },
+          "exact_alignment_accuracy": 0.904,
+          "within_1_accuracy": 0.968,
+          "within_2_accuracy": 0.976,
+          "miss_rate": 0.0,
+          "early_rate": 0.08,
+          "late_rate": 0.016,
+          "mean_abs_onset_error": 0.152,
+          "median_abs_onset_error": 0
+        }
+      }
+    },
+    {
+      "threshold_name": "p95",
+      "threshold_value": 0.028484168324623298,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 296,
+          "missed": 81,
+          "late": 130,
+          "early": 13
+        },
+        "exact_alignment_accuracy": 0.5692307692307692,
+        "within_1_accuracy": 0.8326923076923077,
+        "within_2_accuracy": 0.8384615384615385,
+        "miss_rate": 0.15576923076923077,
+        "early_rate": 0.025,
+        "late_rate": 0.25,
+        "mean_abs_onset_error": 0.3462414578587699,
+        "median_abs_onset_error": 0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "missed": 36,
+            "late": 57,
+            "exact": 30,
+            "early": 1
+          },
+          "exact_alignment_accuracy": 0.24193548387096775,
+          "within_1_accuracy": 0.6935483870967742,
+          "within_2_accuracy": 0.7096774193548387,
+          "miss_rate": 0.2903225806451613,
+          "early_rate": 0.008064516129032258,
+          "late_rate": 0.4596774193548387,
+          "mean_abs_onset_error": 0.6818181818181818,
+          "median_abs_onset_error": 1.0
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "exact": 23,
+            "missed": 45,
+            "late": 65,
+            "early": 3
+          },
+          "exact_alignment_accuracy": 0.16911764705882354,
+          "within_1_accuracy": 0.6691176470588235,
+          "within_2_accuracy": 0.6691176470588235,
+          "miss_rate": 0.33088235294117646,
+          "early_rate": 0.022058823529411766,
+          "late_rate": 0.47794117647058826,
+          "mean_abs_onset_error": 0.7472527472527473,
+          "median_abs_onset_error": 1
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "exact": 108,
+            "late": 8,
+            "early": 9
+          },
+          "exact_alignment_accuracy": 0.864,
+          "within_1_accuracy": 0.968,
+          "within_2_accuracy": 0.976,
+          "miss_rate": 0.0,
+          "early_rate": 0.072,
+          "late_rate": 0.064,
+          "mean_abs_onset_error": 0.192,
+          "median_abs_onset_error": 0
+        }
+      }
+    },
+    {
+      "threshold_name": "p99",
+      "threshold_value": 0.04644160139603558,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 198,
+          "late": 105,
+          "missed": 214,
+          "early": 3
+        },
+        "exact_alignment_accuracy": 0.38076923076923075,
+        "within_1_accuracy": 0.5711538461538461,
+        "within_2_accuracy": 0.5807692307692308,
+        "miss_rate": 0.4115384615384615,
+        "early_rate": 0.0057692307692307696,
+        "late_rate": 0.20192307692307693,
+        "mean_abs_onset_error": 0.4019607843137255,
+        "median_abs_onset_error": 0.0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "missed": 104,
+            "late": 17,
+            "exact": 3
+          },
+          "exact_alignment_accuracy": 0.024193548387096774,
+          "within_1_accuracy": 0.12096774193548387,
+          "within_2_accuracy": 0.1532258064516129,
+          "miss_rate": 0.8387096774193549,
+          "early_rate": 0.0,
+          "late_rate": 0.13709677419354838,
+          "mean_abs_onset_error": 1.15,
+          "median_abs_onset_error": 1.0
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "late": 41,
+            "missed": 92,
+            "exact": 3
+          },
+          "exact_alignment_accuracy": 0.022058823529411766,
+          "within_1_accuracy": 0.3161764705882353,
+          "within_2_accuracy": 0.3235294117647059,
+          "miss_rate": 0.6764705882352942,
+          "early_rate": 0.0,
+          "late_rate": 0.3014705882352941,
+          "mean_abs_onset_error": 0.9545454545454546,
+          "median_abs_onset_error": 1.0
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "late": 47,
+            "exact": 57,
+            "missed": 18,
+            "early": 3
+          },
+          "exact_alignment_accuracy": 0.456,
+          "within_1_accuracy": 0.832,
+          "within_2_accuracy": 0.832,
+          "miss_rate": 0.144,
+          "early_rate": 0.024,
+          "late_rate": 0.376,
+          "mean_abs_onset_error": 0.5420560747663551,
+          "median_abs_onset_error": 0
+        }
+      }
+    },
+    {
+      "threshold_name": "mean_plus_2std",
+      "threshold_value": 0.023710127110299132,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 317,
+          "missed": 47,
+          "late": 141,
+          "early": 15
+        },
+        "exact_alignment_accuracy": 0.6096153846153847,
+        "within_1_accuracy": 0.9,
+        "within_2_accuracy": 0.9038461538461539,
+        "miss_rate": 0.09038461538461538,
+        "early_rate": 0.028846153846153848,
+        "late_rate": 0.27115384615384613,
+        "mean_abs_onset_error": 0.346723044397463,
+        "median_abs_onset_error": 0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "late": 60,
+            "missed": 19,
+            "exact": 44,
+            "early": 1
+          },
+          "exact_alignment_accuracy": 0.3548387096774194,
+          "within_1_accuracy": 0.8387096774193549,
+          "within_2_accuracy": 0.8467741935483871,
+          "miss_rate": 0.1532258064516129,
+          "early_rate": 0.008064516129032258,
+          "late_rate": 0.4838709677419355,
+          "mean_abs_onset_error": 0.5904761904761905,
+          "median_abs_onset_error": 1
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "exact": 26,
+            "missed": 28,
+            "late": 77,
+            "early": 5
+          },
+          "exact_alignment_accuracy": 0.19117647058823528,
+          "within_1_accuracy": 0.7941176470588235,
+          "within_2_accuracy": 0.7941176470588235,
+          "miss_rate": 0.20588235294117646,
+          "early_rate": 0.03676470588235294,
+          "late_rate": 0.5661764705882353,
+          "mean_abs_onset_error": 0.7592592592592593,
+          "median_abs_onset_error": 1.0
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "exact": 112,
+            "late": 4,
+            "early": 9
+          },
+          "exact_alignment_accuracy": 0.896,
+          "within_1_accuracy": 0.968,
+          "within_2_accuracy": 0.976,
+          "miss_rate": 0.0,
+          "early_rate": 0.072,
+          "late_rate": 0.032,
+          "mean_abs_onset_error": 0.16,
+          "median_abs_onset_error": 0
+        }
+      }
+    },
+    {
+      "threshold_name": "mean_plus_3std",
+      "threshold_value": 0.03375823341672948,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 262,
+          "late": 128,
+          "missed": 121,
+          "early": 9
+        },
+        "exact_alignment_accuracy": 0.5038461538461538,
+        "within_1_accuracy": 0.7576923076923077,
+        "within_2_accuracy": 0.7615384615384615,
+        "miss_rate": 0.2326923076923077,
+        "early_rate": 0.01730769230769231,
+        "late_rate": 0.24615384615384617,
+        "mean_abs_onset_error": 0.3634085213032581,
+        "median_abs_onset_error": 0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "missed": 57,
+            "late": 50,
+            "exact": 17
+          },
+          "exact_alignment_accuracy": 0.13709677419354838,
+          "within_1_accuracy": 0.5241935483870968,
+          "within_2_accuracy": 0.532258064516129,
+          "miss_rate": 0.4596774193548387,
+          "early_rate": 0.0,
+          "late_rate": 0.4032258064516129,
+          "mean_abs_onset_error": 0.7910447761194029,
+          "median_abs_onset_error": 1
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "late": 60,
+            "missed": 64,
+            "exact": 11,
+            "early": 1
+          },
+          "exact_alignment_accuracy": 0.08088235294117647,
+          "within_1_accuracy": 0.5294117647058824,
+          "within_2_accuracy": 0.5294117647058824,
+          "miss_rate": 0.47058823529411764,
+          "early_rate": 0.007352941176470588,
+          "late_rate": 0.4411764705882353,
+          "mean_abs_onset_error": 0.8472222222222222,
+          "median_abs_onset_error": 1.0
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "exact": 99,
+            "late": 18,
+            "early": 8
+          },
+          "exact_alignment_accuracy": 0.792,
+          "within_1_accuracy": 0.976,
+          "within_2_accuracy": 0.984,
+          "miss_rate": 0.0,
+          "early_rate": 0.064,
+          "late_rate": 0.144,
+          "mean_abs_onset_error": 0.248,
+          "median_abs_onset_error": 0
+        }
+      }
+    },
+    {
+      "threshold_name": "mean_plus_4std",
+      "threshold_value": 0.04380633972315983,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 207,
+          "late": 109,
+          "missed": 201,
+          "early": 3
+        },
+        "exact_alignment_accuracy": 0.39807692307692305,
+        "within_1_accuracy": 0.5942307692307692,
+        "within_2_accuracy": 0.6057692307692307,
+        "miss_rate": 0.38653846153846155,
+        "early_rate": 0.0057692307692307696,
+        "late_rate": 0.20961538461538462,
+        "mean_abs_onset_error": 0.4012539184952978,
+        "median_abs_onset_error": 0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "missed": 98,
+            "late": 21,
+            "exact": 5
+          },
+          "exact_alignment_accuracy": 0.04032258064516129,
+          "within_1_accuracy": 0.1693548387096774,
+          "within_2_accuracy": 0.20161290322580644,
+          "miss_rate": 0.7903225806451613,
+          "early_rate": 0.0,
+          "late_rate": 0.1693548387096774,
+          "mean_abs_onset_error": 1.0384615384615385,
+          "median_abs_onset_error": 1.0
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "late": 43,
+            "missed": 90,
+            "exact": 3
+          },
+          "exact_alignment_accuracy": 0.022058823529411766,
+          "within_1_accuracy": 0.33088235294117646,
+          "within_2_accuracy": 0.3382352941176471,
+          "miss_rate": 0.6617647058823529,
+          "early_rate": 0.0,
+          "late_rate": 0.3161764705882353,
+          "mean_abs_onset_error": 0.9565217391304348,
+          "median_abs_onset_error": 1.0
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "exact": 64,
+            "missed": 13,
+            "late": 45,
+            "early": 3
+          },
+          "exact_alignment_accuracy": 0.512,
+          "within_1_accuracy": 0.864,
+          "within_2_accuracy": 0.872,
+          "miss_rate": 0.104,
+          "early_rate": 0.024,
+          "late_rate": 0.36,
+          "mean_abs_onset_error": 0.5089285714285714,
+          "median_abs_onset_error": 0.0
+        }
+      }
+    },
+    {
+      "threshold_name": "chosen_original_rule_max_p95_mean3std",
+      "threshold_value": 0.03375823341672948,
+      "overall": {
+        "count": 520,
+        "alignment_counts": {
+          "exact": 262,
+          "late": 128,
+          "missed": 121,
+          "early": 9
+        },
+        "exact_alignment_accuracy": 0.5038461538461538,
+        "within_1_accuracy": 0.7576923076923077,
+        "within_2_accuracy": 0.7615384615384615,
+        "miss_rate": 0.2326923076923077,
+        "early_rate": 0.01730769230769231,
+        "late_rate": 0.24615384615384617,
+        "mean_abs_onset_error": 0.3634085213032581,
+        "median_abs_onset_error": 0
+      },
+      "by_intervention_type": {
+        "event_removal": {
+          "count": 124,
+          "alignment_counts": {
+            "missed": 57,
+            "late": 50,
+            "exact": 17
+          },
+          "exact_alignment_accuracy": 0.13709677419354838,
+          "within_1_accuracy": 0.5241935483870968,
+          "within_2_accuracy": 0.532258064516129,
+          "miss_rate": 0.4596774193548387,
+          "early_rate": 0.0,
+          "late_rate": 0.4032258064516129,
+          "mean_abs_onset_error": 0.7910447761194029,
+          "median_abs_onset_error": 1
+        },
+        "issue_type_change": {
+          "count": 135,
+          "alignment_counts": {
+            "exact": 135
+          },
+          "exact_alignment_accuracy": 1.0,
+          "within_1_accuracy": 1.0,
+          "within_2_accuracy": 1.0,
+          "miss_rate": 0.0,
+          "early_rate": 0.0,
+          "late_rate": 0.0,
+          "mean_abs_onset_error": 0,
+          "median_abs_onset_error": 0
+        },
+        "state_change": {
+          "count": 136,
+          "alignment_counts": {
+            "late": 60,
+            "missed": 64,
+            "exact": 11,
+            "early": 1
+          },
+          "exact_alignment_accuracy": 0.08088235294117647,
+          "within_1_accuracy": 0.5294117647058824,
+          "within_2_accuracy": 0.5294117647058824,
+          "miss_rate": 0.47058823529411764,
+          "early_rate": 0.007352941176470588,
+          "late_rate": 0.4411764705882353,
+          "mean_abs_onset_error": 0.8472222222222222,
+          "median_abs_onset_error": 1.0
+        },
+        "temporal_reorder": {
+          "count": 125,
+          "alignment_counts": {
+            "exact": 99,
+            "late": 18,
+            "early": 8
+          },
+          "exact_alignment_accuracy": 0.792,
+          "within_1_accuracy": 0.976,
+          "within_2_accuracy": 0.984,
+          "miss_rate": 0.0,
+          "early_rate": 0.064,
+          "late_rate": 0.144,
+          "mean_abs_onset_error": 0.248,
+          "median_abs_onset_error": 0
+        }
+      }
+    }
+  ]
+}

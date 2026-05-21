@@ -1,0 +1,179 @@
+{
+  "gold_prefix_path": "data/processed/gold_temporal_prefixes.jsonl",
+  "silver_prefix_path": "data/processed/silver_temporal_prefixes.jsonl",
+  "gold_rows": 5522,
+  "silver_rows": 5522,
+  "expected_prefix_rows": 5522,
+  "shared_prefix_rows": 5522,
+  "missing_in_silver_count": 0,
+  "missing_in_gold_count": 0,
+  "missing_in_silver_first_25": [],
+  "missing_in_gold_first_25": [],
+  "metadata_mismatch_count": 0,
+  "metadata_mismatches_first_25": [],
+  "prefix_text_mismatches": 0,
+  "main_metrics": {
+    "prefix_temporal_accuracy": 0.8607129921870957,
+    "final_ground_truth_accuracy_repeated_over_prefixes": 0.8098773736223935,
+    "static_field_accuracy": 0.9785705662199686,
+    "dynamic_field_accuracy": 0.7723198116624411,
+    "target_temporal_accuracy": 0.7435826662986476,
+    "target_change_detection_accuracy": 0.8330113165884626,
+    "constant_temporal_preservation_accuracy": 0.9468288334182374,
+    "temporal_locality_score": 0.9087287214777254
+  },
+  "field_accuracy": {
+    "room": 1.0,
+    "issue_type": 1.0,
+    "issue_state": 0.8355668236146324,
+    "resolution_delay": 0.827236508511409,
+    "assigned_department": 0.9357116986599058,
+    "root_cause": 0.48533140166606303,
+    "guest_sentiment": 0.9411445128576603
+  },
+  "accuracy_by_variant": {
+    "intervened": 0.8549179903761577,
+    "original": 0.8665079939980338
+  },
+  "accuracy_by_intervention_type": {
+    "issue_type_change": 0.8681472589035614,
+    "state_change": 0.8713501861650009,
+    "event_removal": 0.8860621874320505,
+    "temporal_reorder": 0.8157553490382538
+  },
+  "accuracy_by_timestep": {
+    "1": 1.0,
+    "2": 0.9369505494505495,
+    "3": 0.8612637362637362,
+    "4": 0.7380494505494505,
+    "5": 0.7771978021978022,
+    "6": 0.8285714285714285,
+    "7": 0.8571428571428571
+  },
+  "temporal_locality": {
+    "target_temporal_accuracy": 0.7435826662986476,
+    "target_change_detection_accuracy": 0.8330113165884626,
+    "constant_temporal_preservation_accuracy": 0.9468288334182374,
+    "temporal_locality_score": 0.9087287214777254,
+    "target_temporal_total": 3623,
+    "constant_temporal_total": 15704,
+    "prefix_pair_count": 2761,
+    "by_intervention_type": {
+      "issue_type_change": {
+        "target_temporal_accuracy": 0.8027544351073763,
+        "target_change_detection_accuracy": 0.9091970121381886,
+        "constant_temporal_preservation_accuracy": 0.9940476190476191,
+        "temporal_locality_score": 0.9165666266506602
+      },
+      "state_change": {
+        "target_temporal_accuracy": 0.8713235294117647,
+        "target_change_detection_accuracy": 0.8651960784313726,
+        "constant_temporal_preservation_accuracy": 0.9394865765236136,
+        "temporal_locality_score": 0.9402312365275328
+      },
+      "event_removal": {
+        "target_temporal_accuracy": 0.8699885452462772,
+        "target_change_detection_accuracy": 0.7514318442153494,
+        "constant_temporal_preservation_accuracy": 0.9454011741682975,
+        "temporal_locality_score": 0.9447706023048489
+      },
+      "temporal_reorder": {
+        "target_temporal_accuracy": 0.4504830917874396,
+        "target_change_detection_accuracy": 0.7133655394524959,
+        "constant_temporal_preservation_accuracy": 0.8964880051869462,
+        "temporal_locality_score": 0.8296952669116058
+      }
+    },
+    "by_timestep": {
+      "1": {
+        "target_temporal_accuracy": 1.0,
+        "target_change_detection_accuracy": 1.0,
+        "constant_temporal_preservation_accuracy": 1.0,
+        "temporal_locality_score": 1.0
+      },
+      "2": {
+        "target_temporal_accuracy": 0.7045454545454546,
+        "target_change_detection_accuracy": 0.8161157024793388,
+        "constant_temporal_preservation_accuracy": 0.9876923076923076,
+        "temporal_locality_score": 0.9513736263736263
+      },
+      "3": {
+        "target_temporal_accuracy": 0.6084262701363073,
+        "target_change_detection_accuracy": 0.5681536555142503,
+        "constant_temporal_preservation_accuracy": 0.9708104395604396,
+        "temporal_locality_score": 0.9021978021978022
+      },
+      "4": {
+        "target_temporal_accuracy": 0.6268472906403941,
+        "target_change_detection_accuracy": 0.8132183908045977,
+        "constant_temporal_preservation_accuracy": 0.8830860805860806,
+        "temporal_locality_score": 0.8285714285714285
+      },
+      "5": {
+        "target_temporal_accuracy": 0.8028747433264887,
+        "target_change_detection_accuracy": 0.9152977412731006,
+        "constant_temporal_preservation_accuracy": 0.8924862637362637,
+        "temporal_locality_score": 0.8640109890109889
+      },
+      "6": {
+        "target_temporal_accuracy": 0.8885209713024282,
+        "target_change_detection_accuracy": 0.902317880794702,
+        "constant_temporal_preservation_accuracy": 0.9101488095238095,
+        "temporal_locality_score": 0.9
+      },
+      "7": {
+        "target_temporal_accuracy": 1.0,
+        "target_change_detection_accuracy": 1.0,
+        "constant_temporal_preservation_accuracy": 1.0,
+        "temporal_locality_score": 1.0
+      }
+    }
+  },
+  "mismatch_summary": {
+    "total_mismatches": 5384,
+    "by_field": {
+      "assigned_department": 355,
+      "root_cause": 2842,
+      "guest_sentiment": 325,
+      "issue_state": 908,
+      "resolution_delay": 954
+    },
+    "by_variant": {
+      "intervened": 2804,
+      "original": 2580
+    },
+    "by_intervention_type": {
+      "issue_type_change": 1318,
+      "state_change": 1313,
+      "event_removal": 1048,
+      "temporal_reorder": 1705
+    },
+    "by_timestep": {
+      "2": 459,
+      "3": 1010,
+      "4": 1907,
+      "5": 1622,
+      "6": 384,
+      "7": 2
+    }
+  },
+  "final_mismatch_summary": {
+    "total_final_mismatches": 7349,
+    "by_field": {
+      "root_cause": 4659,
+      "issue_state": 1052,
+      "resolution_delay": 1564,
+      "guest_sentiment": 74
+    },
+    "by_variant": {
+      "intervened": 3812,
+      "original": 3537
+    },
+    "by_intervention_type": {
+      "issue_type_change": 1796,
+      "state_change": 1686,
+      "event_removal": 1322,
+      "temporal_reorder": 2545
+    }
+  }
+}

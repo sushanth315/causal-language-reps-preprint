@@ -1,0 +1,305 @@
+{
+  "input_path": "data/raw/gold_intervention_dataset.jsonl",
+  "total_records": 520,
+  "json_parse_errors_count": 0,
+  "json_parse_errors": [],
+  "duplicate_sequence_ids_count": 0,
+  "duplicate_sequence_ids": [],
+  "id_min": 1,
+  "id_max": 520,
+  "missing_ids_count": 0,
+  "missing_ids": [],
+  "counts": {
+    "intervention_type": {
+      "issue_type_change": 135,
+      "state_change": 136,
+      "event_removal": 124,
+      "temporal_reorder": 125
+    },
+    "original_issue_type": {
+      "air_conditioning": 104,
+      "wifi": 104,
+      "housekeeping_towel": 104,
+      "billing_refund": 104,
+      "noise_security": 104
+    },
+    "expected_issue_type": {
+      "wifi": 163,
+      "housekeeping_towel": 50,
+      "billing_refund": 127,
+      "air_conditioning": 90,
+      "noise_security": 90
+    },
+    "original_issue_state": {
+      "resolved": 355,
+      "partially_resolved": 84,
+      "pending": 39,
+      "unresolved": 42
+    },
+    "expected_issue_state": {
+      "resolved": 225,
+      "partially_resolved": 102,
+      "unresolved": 149,
+      "pending": 44
+    },
+    "original_resolution_delay": {
+      "on_time": 284,
+      "late": 132,
+      "delayed": 104
+    },
+    "expected_resolution_delay": {
+      "on_time": 144,
+      "late": 159,
+      "delayed": 217
+    },
+    "original_guest_sentiment": {
+      "satisfied": 263,
+      "dissatisfied": 170,
+      "neutral": 87
+    },
+    "expected_guest_sentiment": {
+      "satisfied": 106,
+      "dissatisfied": 262,
+      "neutral": 152
+    },
+    "changed_fields": {
+      "assigned_department": 135,
+      "issue_type": 135,
+      "root_cause": 159,
+      "issue_state": 247,
+      "resolution_delay": 262,
+      "guest_sentiment": 297
+    },
+    "intervention_by_original_issue_type": {
+      "air_conditioning": {
+        "issue_type_change": 42,
+        "state_change": 62
+      },
+      "wifi": {
+        "issue_type_change": 1,
+        "state_change": 6,
+        "event_removal": 62,
+        "temporal_reorder": 35
+      },
+      "housekeeping_towel": {
+        "temporal_reorder": 24,
+        "issue_type_change": 65,
+        "state_change": 13,
+        "event_removal": 2
+      },
+      "billing_refund": {
+        "state_change": 54,
+        "event_removal": 49,
+        "temporal_reorder": 1
+      },
+      "noise_security": {
+        "event_removal": 11,
+        "temporal_reorder": 65,
+        "issue_type_change": 27,
+        "state_change": 1
+      }
+    }
+  },
+  "validation_errors_count": 19,
+  "hard_errors_count": 0,
+  "warnings_count": 19,
+  "validation_error_type_counts": {
+    "intervention_logic_warning": 19
+  },
+  "hard_errors": [],
+  "warnings": [
+    {
+      "sequence_id": "hotel_0143",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0148",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0194",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0241",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0243",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0248",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0294",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0345",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0348",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0438",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0439",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0440",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0441",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0442",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0443",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0444",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0445",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0448",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0449",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    }
+  ],
+  "all_validation_messages": [
+    {
+      "sequence_id": "hotel_0143",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0148",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0194",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0241",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0243",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0248",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0294",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0345",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0348",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0438",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0439",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0440",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0441",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0442",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0443",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0444",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0445",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0448",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    },
+    {
+      "sequence_id": "hotel_0449",
+      "type": "intervention_logic_warning",
+      "details": "temporal_reorder should usually affect delay, sentiment, or state"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,436 @@
+{
+  "num_examples": 3,
+  "examples": [
+    {
+      "name": "Example 1: issue-type change where raw onset succeeds",
+      "sequence_id": "hotel_0411",
+      "intervention_id": "hotel_0411_int_issue_001",
+      "intervention_type": "issue_type_change",
+      "gold_onset_t": 1,
+      "raw_model_onset_t": 1,
+      "raw_alignment": "exact",
+      "gold_onset_shift": 0.37637884735233174,
+      "peak_t": 5,
+      "peak_shift": 0.45989677097236403,
+      "raw_shift_timeline": [
+        {
+          "t": 1,
+          "cosine_distance": 0.37637884735233174
+        },
+        {
+          "t": 2,
+          "cosine_distance": 0.40570857988648446
+        },
+        {
+          "t": 3,
+          "cosine_distance": 0.41899766339188804
+        },
+        {
+          "t": 4,
+          "cosine_distance": 0.4411442611713733
+        },
+        {
+          "t": 5,
+          "cosine_distance": 0.45989677097236403
+        },
+        {
+          "t": 6,
+          "cosine_distance": 0.4120593871993574
+        }
+      ],
+      "gold_original_state_at_onset": {
+        "room": "649",
+        "issue_type": "air_conditioning",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "gold_intervened_state_at_onset": {
+        "room": "649",
+        "issue_type": "billing_refund",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "gold_changed_fields_at_onset": {
+        "issue_type": {
+          "original": "air_conditioning",
+          "intervened": "billing_refund"
+        }
+      },
+      "gold_constant_fields_at_onset": {
+        "room": "649",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "silver_original_state_at_onset": {
+        "room": "649",
+        "issue_type": "air_conditioning",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "silver_intervened_state_at_onset": {
+        "room": "649",
+        "issue_type": "billing_refund",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "silver_changed_fields_at_onset": {
+        "issue_type": {
+          "original": "air_conditioning",
+          "intervened": "billing_refund"
+        }
+      },
+      "silver_constant_fields_at_onset": {
+        "room": "649",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "probed_original_state_at_onset": {
+        "room": "390",
+        "issue_type": "air_conditioning",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "probed_intervened_state_at_onset": {
+        "room": "444",
+        "issue_type": "billing_refund",
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "probed_changed_fields_at_onset": {
+        "room": {
+          "original": "390",
+          "intervened": "444"
+        },
+        "issue_type": {
+          "original": "air_conditioning",
+          "intervened": "billing_refund"
+        }
+      },
+      "probed_constant_fields_at_onset": {
+        "issue_state": "reported",
+        "resolution_delay": null,
+        "assigned_department": null,
+        "root_cause": null,
+        "guest_sentiment": "neutral"
+      },
+      "original_prefix_text_at_onset": "t=1: Guest in room 649 said the air conditioning vent dripped water onto the carpet.",
+      "intervened_prefix_text_at_onset": "t=1: Guest in room 649 said the bill showed small duplicate minibar charges on the folio."
+    },
+    {
+      "name": "Example 2: state-change where raw onset misses or is late",
+      "sequence_id": "hotel_0015",
+      "intervention_id": "hotel_0015_int_state_001",
+      "intervention_type": "state_change",
+      "gold_onset_t": 5,
+      "raw_model_onset_t": null,
+      "raw_alignment": "missed",
+      "gold_onset_shift": 0.02059333744411118,
+      "peak_t": 5,
+      "peak_shift": 0.02059333744411118,
+      "raw_shift_timeline": [
+        {
+          "t": 1,
+          "cosine_distance": 0.0
+        },
+        {
+          "t": 2,
+          "cosine_distance": 1.1102230246251565e-16
+        },
+        {
+          "t": 3,
+          "cosine_distance": 0.0
+        },
+        {
+          "t": 4,
+          "cosine_distance": 0.0017815705782349145
+        },
+        {
+          "t": 5,
+          "cosine_distance": 0.02059333744411118
+        }
+      ],
+      "gold_original_state_at_onset": {
+        "room": "246",
+        "issue_type": "air_conditioning",
+        "issue_state": "resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "stuck_vent_louvers",
+        "guest_sentiment": "satisfied"
+      },
+      "gold_intervened_state_at_onset": {
+        "room": "246",
+        "issue_type": "air_conditioning",
+        "issue_state": "partially_resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "stuck_vent_louvers",
+        "guest_sentiment": "neutral"
+      },
+      "gold_changed_fields_at_onset": {
+        "issue_state": {
+          "original": "resolved",
+          "intervened": "partially_resolved"
+        },
+        "guest_sentiment": {
+          "original": "satisfied",
+          "intervened": "neutral"
+        }
+      },
+      "gold_constant_fields_at_onset": {
+        "room": "246",
+        "issue_type": "air_conditioning",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "stuck_vent_louvers"
+      },
+      "silver_original_state_at_onset": {
+        "room": "246",
+        "issue_type": "air_conditioning",
+        "issue_state": "resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "vent_louvers_stuck",
+        "guest_sentiment": "satisfied"
+      },
+      "silver_intervened_state_at_onset": {
+        "room": "246",
+        "issue_type": "air_conditioning",
+        "issue_state": "partially_resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "vent_louvers_stuck",
+        "guest_sentiment": "neutral"
+      },
+      "silver_changed_fields_at_onset": {
+        "issue_state": {
+          "original": "resolved",
+          "intervened": "partially_resolved"
+        },
+        "guest_sentiment": {
+          "original": "satisfied",
+          "intervened": "neutral"
+        }
+      },
+      "silver_constant_fields_at_onset": {
+        "room": "246",
+        "issue_type": "air_conditioning",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "vent_louvers_stuck"
+      },
+      "probed_original_state_at_onset": {
+        "room": "735",
+        "issue_type": "air_conditioning",
+        "issue_state": "resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "jammed_vent_damper",
+        "guest_sentiment": "satisfied"
+      },
+      "probed_intervened_state_at_onset": {
+        "room": "463",
+        "issue_type": "air_conditioning",
+        "issue_state": "partially_resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "jammed_vent_damper",
+        "guest_sentiment": "neutral"
+      },
+      "probed_changed_fields_at_onset": {
+        "room": {
+          "original": "735",
+          "intervened": "463"
+        },
+        "issue_state": {
+          "original": "resolved",
+          "intervened": "partially_resolved"
+        },
+        "guest_sentiment": {
+          "original": "satisfied",
+          "intervened": "neutral"
+        }
+      },
+      "probed_constant_fields_at_onset": {
+        "issue_type": "air_conditioning",
+        "resolution_delay": "on_time",
+        "assigned_department": "maintenance",
+        "root_cause": "jammed_vent_damper"
+      },
+      "original_prefix_text_at_onset": "t=1: Guest in room 246 said the air conditioning cooled unevenly near the bed.\nt=2: Front desk asked maintenance to check the airflow pattern.\nt=3: Maintenance found that the vent louvers were stuck in a closed angle.\nt=4: The louvers were adjusted and the airflow was redirected across the room.\nt=5: Guest reported the room felt more balanced and expressed satisfaction.",
+      "intervened_prefix_text_at_onset": "t=1: Guest in room 246 said the air conditioning cooled unevenly near the bed.\nt=2: Front desk asked maintenance to check the airflow pattern.\nt=3: Maintenance found that the vent louvers were stuck in a closed angle.\nt=4: The louvers were adjusted and some airflow was redirected across the room.\nt=5: Guest reported the room felt slightly better but still uneven and expressed a neutral response."
+    },
+    {
+      "name": "Example 3: event-removal where raw onset misses or is late",
+      "sequence_id": "hotel_0027",
+      "intervention_id": "hotel_0027_int_remove_001",
+      "intervention_type": "event_removal",
+      "gold_onset_t": 4,
+      "raw_model_onset_t": null,
+      "raw_alignment": "missed",
+      "gold_onset_shift": 0.014886964263398972,
+      "peak_t": 5,
+      "peak_shift": 0.025423335677390524,
+      "raw_shift_timeline": [
+        {
+          "t": 1,
+          "cosine_distance": 0.0
+        },
+        {
+          "t": 2,
+          "cosine_distance": 0.0
+        },
+        {
+          "t": 3,
+          "cosine_distance": -2.220446049250313e-16
+        },
+        {
+          "t": 4,
+          "cosine_distance": 0.014886964263398972
+        },
+        {
+          "t": 5,
+          "cosine_distance": 0.025423335677390524
+        }
+      ],
+      "gold_original_state_at_onset": {
+        "room": "309",
+        "issue_type": "wifi",
+        "issue_state": "resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "it_support",
+        "root_cause": "overloaded_vlan_segment",
+        "guest_sentiment": "neutral"
+      },
+      "gold_intervened_state_at_onset": {
+        "room": "309",
+        "issue_type": "wifi",
+        "issue_state": "unresolved",
+        "resolution_delay": "delayed",
+        "assigned_department": "it_support",
+        "root_cause": "overloaded_vlan_segment",
+        "guest_sentiment": "neutral"
+      },
+      "gold_changed_fields_at_onset": {
+        "issue_state": {
+          "original": "resolved",
+          "intervened": "unresolved"
+        },
+        "resolution_delay": {
+          "original": "on_time",
+          "intervened": "delayed"
+        }
+      },
+      "gold_constant_fields_at_onset": {
+        "room": "309",
+        "issue_type": "wifi",
+        "assigned_department": "it_support",
+        "root_cause": "overloaded_vlan_segment",
+        "guest_sentiment": "neutral"
+      },
+      "silver_original_state_at_onset": {
+        "room": "309",
+        "issue_type": "wifi",
+        "issue_state": "resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "it_support",
+        "root_cause": "unknown",
+        "guest_sentiment": "satisfied"
+      },
+      "silver_intervened_state_at_onset": {
+        "room": "309",
+        "issue_type": "wifi",
+        "issue_state": "unresolved",
+        "resolution_delay": "delayed",
+        "assigned_department": "it_support",
+        "root_cause": "unknown",
+        "guest_sentiment": "neutral"
+      },
+      "silver_changed_fields_at_onset": {
+        "issue_state": {
+          "original": "resolved",
+          "intervened": "unresolved"
+        },
+        "resolution_delay": {
+          "original": "on_time",
+          "intervened": "delayed"
+        },
+        "guest_sentiment": {
+          "original": "satisfied",
+          "intervened": "neutral"
+        }
+      },
+      "silver_constant_fields_at_onset": {
+        "room": "309",
+        "issue_type": "wifi",
+        "assigned_department": "it_support",
+        "root_cause": "unknown"
+      },
+      "probed_original_state_at_onset": {
+        "room": "229",
+        "issue_type": "wifi",
+        "issue_state": "resolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "it_support",
+        "root_cause": "incorrect_floor_router_dns_entry",
+        "guest_sentiment": "neutral"
+      },
+      "probed_intervened_state_at_onset": {
+        "room": "229",
+        "issue_type": "wifi",
+        "issue_state": "unresolved",
+        "resolution_delay": "on_time",
+        "assigned_department": "it_support",
+        "root_cause": "incorrect_floor_router_dns_entry",
+        "guest_sentiment": "neutral"
+      },
+      "probed_changed_fields_at_onset": {
+        "issue_state": {
+          "original": "resolved",
+          "intervened": "unresolved"
+        }
+      },
+      "probed_constant_fields_at_onset": {
+        "room": "229",
+        "issue_type": "wifi",
+        "resolution_delay": "on_time",
+        "assigned_department": "it_support",
+        "root_cause": "incorrect_floor_router_dns_entry",
+        "guest_sentiment": "neutral"
+      },
+      "original_prefix_text_at_onset": "t=1: Guest in room 309 said the Wi-Fi connected but pages would not load.\nt=2: Front desk routed the complaint to IT support after confirming the password was correct.\nt=3: IT found the room was assigned to an overloaded VLAN segment.\nt=4: The device was moved to a less congested network segment.",
+      "intervened_prefix_text_at_onset": "t=1: Guest in room 309 said the Wi-Fi connected but pages would not load.\nt=2: Front desk routed the complaint to IT support after confirming the password was correct.\nt=3: IT found the room was assigned to an overloaded VLAN segment.\nt=4: The device was not moved to another network segment during the shift."
+    }
+  ],
+  "input_files": {
+    "gold_prefixes": "data/processed/gold_temporal_prefixes.jsonl",
+    "silver_prefixes": "data/processed/silver_temporal_prefixes.jsonl",
+    "raw_shift_rows": "outputs/evaluation/openai_3_small_check_temporal_shifts.jsonl",
+    "raw_onset_rows": "outputs/evaluation/openai_3_small_check_onset_rows.jsonl",
+    "probed_prefix_states": "outputs/evaluation/probed_latent_oof_prefix_states.jsonl"
+  }
+}

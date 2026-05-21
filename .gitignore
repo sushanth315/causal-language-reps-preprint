@@ -1,0 +1,48 @@
+# Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# macOS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Large embedding files
+data/processed/*embedding*.jsonl
+data/processed/*embeddings*.jsonl
+
+# Optional large prediction/output files
+outputs/evaluation/*field_predictions.jsonl
+outputs/evaluation/*prefix_states*.jsonl
+outputs/evaluation/*locality_rows.jsonl
+outputs/evaluation/*temporal_shifts.jsonl
+outputs/evaluation/*onset_rows.jsonl
+outputs/evaluation/*shifts.jsonl
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot

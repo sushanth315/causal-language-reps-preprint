@@ -1,0 +1,952 @@
+{
+  "input": "data/processed/silver_temporal_prefixes.jsonl",
+  "source": "data/processed/silver_temporal_dataset.jsonl",
+  "rows": 5522,
+  "expected_rows": 5522,
+  "source_records": 520,
+  "expected_source_records": 520,
+  "json_errors": 0,
+  "duplicate_prefix_ids": 0,
+  "hard_errors": 0,
+  "warnings": 674,
+  "counts": {
+    "variant": {
+      "original": 2761,
+      "intervened": 2761
+    },
+    "intervention_type": {
+      "issue_type_change": 1428,
+      "state_change": 1458,
+      "event_removal": 1314,
+      "temporal_reorder": 1322
+    },
+    "temporal_issue_state": {
+      "reported": 1042,
+      "assigned": 943,
+      "in_progress": 1446,
+      "resolved": 752,
+      "partially_resolved": 625,
+      "unresolved": 439,
+      "pending": 275
+    },
+    "final_issue_state": {
+      "resolved": 2167,
+      "partially_resolved": 1329,
+      "unresolved": 1563,
+      "pending": 463
+    },
+    "silver_temporal_state_rows": 5522,
+    "num_prefix_groups": 1040,
+    "num_source_intervention_ids": 520
+  },
+  "expected_variant_counts": {
+    "original": 2761,
+    "intervened": 2761
+  },
+  "variant_counts_match": true,
+  "row_count_match": true,
+  "source_record_count_match": true,
+  "first_100_errors": [],
+  "first_100_warnings": [
+    {
+      "prefix_id": "hotel_0001_int_issue_001_original_t02",
+      "sequence_id": "hotel_0001",
+      "intervention_id": "hotel_0001_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0001_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0001",
+      "intervention_id": "hotel_0001_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0003_int_issue_001_original_t02",
+      "sequence_id": "hotel_0003",
+      "intervention_id": "hotel_0003_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0003_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0003",
+      "intervention_id": "hotel_0003_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0004_int_issue_001_original_t02",
+      "sequence_id": "hotel_0004",
+      "intervention_id": "hotel_0004_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0004_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0004",
+      "intervention_id": "hotel_0004_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0006_int_issue_001_original_t02",
+      "sequence_id": "hotel_0006",
+      "intervention_id": "hotel_0006_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0006_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0006",
+      "intervention_id": "hotel_0006_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0008_int_issue_001_original_t02",
+      "sequence_id": "hotel_0008",
+      "intervention_id": "hotel_0008_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0008_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0008",
+      "intervention_id": "hotel_0008_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0010_int_issue_001_original_t02",
+      "sequence_id": "hotel_0010",
+      "intervention_id": "hotel_0010_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0010_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0010",
+      "intervention_id": "hotel_0010_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0011_int_issue_001_original_t02",
+      "sequence_id": "hotel_0011",
+      "intervention_id": "hotel_0011_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0011_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0011",
+      "intervention_id": "hotel_0011_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0012_int_issue_001_original_t04",
+      "sequence_id": "hotel_0012",
+      "intervention_id": "hotel_0012_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0012_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0012",
+      "intervention_id": "hotel_0012_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0014_int_state_001_original_t02",
+      "sequence_id": "hotel_0014",
+      "intervention_id": "hotel_0014_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0014_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0014",
+      "intervention_id": "hotel_0014_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0015_int_state_001_original_t02",
+      "sequence_id": "hotel_0015",
+      "intervention_id": "hotel_0015_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0015_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0015",
+      "intervention_id": "hotel_0015_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0016_int_state_001_original_t04",
+      "sequence_id": "hotel_0016",
+      "intervention_id": "hotel_0016_int_state_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0017_int_state_001_original_t02",
+      "sequence_id": "hotel_0017",
+      "intervention_id": "hotel_0017_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0017_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0017",
+      "intervention_id": "hotel_0017_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0018_int_state_001_original_t02",
+      "sequence_id": "hotel_0018",
+      "intervention_id": "hotel_0018_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0018_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0018",
+      "intervention_id": "hotel_0018_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0020_int_state_001_original_t05",
+      "sequence_id": "hotel_0020",
+      "intervention_id": "hotel_0020_int_state_001",
+      "variant": "original",
+      "t": 5,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0021_int_state_001_original_t02",
+      "sequence_id": "hotel_0021",
+      "intervention_id": "hotel_0021_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0021_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0021",
+      "intervention_id": "hotel_0021_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0022_int_state_001_original_t04",
+      "sequence_id": "hotel_0022",
+      "intervention_id": "hotel_0022_int_state_001",
+      "variant": "original",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0022_int_state_001_original_t05",
+      "sequence_id": "hotel_0022",
+      "intervention_id": "hotel_0022_int_state_001",
+      "variant": "original",
+      "t": 5,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0023_int_state_001_original_t02",
+      "sequence_id": "hotel_0023",
+      "intervention_id": "hotel_0023_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0023_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0023",
+      "intervention_id": "hotel_0023_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0024_int_state_001_original_t02",
+      "sequence_id": "hotel_0024",
+      "intervention_id": "hotel_0024_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0024_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0024",
+      "intervention_id": "hotel_0024_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0025_int_state_001_original_t02",
+      "sequence_id": "hotel_0025",
+      "intervention_id": "hotel_0025_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0025_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0025",
+      "intervention_id": "hotel_0025_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0034_int_remove_001_original_t02",
+      "sequence_id": "hotel_0034",
+      "intervention_id": "hotel_0034_int_remove_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0034_int_remove_001_intervened_t02",
+      "sequence_id": "hotel_0034",
+      "intervention_id": "hotel_0034_int_remove_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0038_int_remove_001_original_t04",
+      "sequence_id": "hotel_0038",
+      "intervention_id": "hotel_0038_int_remove_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0039_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0039",
+      "intervention_id": "hotel_0039_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0039_int_temporal_001_intervened_t03",
+      "sequence_id": "hotel_0039",
+      "intervention_id": "hotel_0039_int_temporal_001",
+      "variant": "intervened",
+      "t": 3,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0040_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0040",
+      "intervention_id": "hotel_0040_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0040_int_temporal_001_intervened_t04",
+      "sequence_id": "hotel_0040",
+      "intervention_id": "hotel_0040_int_temporal_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_with_delayed",
+      "details": "Resolved state with delayed resolution is possible but should be inspected as silver quality noise."
+    },
+    {
+      "prefix_id": "hotel_0041_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0041",
+      "intervention_id": "hotel_0041_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0042_int_temporal_001_original_t02",
+      "sequence_id": "hotel_0042",
+      "intervention_id": "hotel_0042_int_temporal_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0044_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0044",
+      "intervention_id": "hotel_0044_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0045_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0045",
+      "intervention_id": "hotel_0045_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0045_int_temporal_001_intervened_t03",
+      "sequence_id": "hotel_0045",
+      "intervention_id": "hotel_0045_int_temporal_001",
+      "variant": "intervened",
+      "t": 3,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0046_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0046",
+      "intervention_id": "hotel_0046_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0047_int_temporal_001_original_t02",
+      "sequence_id": "hotel_0047",
+      "intervention_id": "hotel_0047_int_temporal_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0047_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0047",
+      "intervention_id": "hotel_0047_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0047_int_temporal_001_intervened_t03",
+      "sequence_id": "hotel_0047",
+      "intervention_id": "hotel_0047_int_temporal_001",
+      "variant": "intervened",
+      "t": 3,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0048_int_temporal_001_original_t02",
+      "sequence_id": "hotel_0048",
+      "intervention_id": "hotel_0048_int_temporal_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0048_int_temporal_001_original_t04",
+      "sequence_id": "hotel_0048",
+      "intervention_id": "hotel_0048_int_temporal_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_with_delayed",
+      "details": "Resolved state with delayed resolution is possible but should be inspected as silver quality noise."
+    },
+    {
+      "prefix_id": "hotel_0049_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0049",
+      "intervention_id": "hotel_0049_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0049_int_temporal_001_intervened_t03",
+      "sequence_id": "hotel_0049",
+      "intervention_id": "hotel_0049_int_temporal_001",
+      "variant": "intervened",
+      "t": 3,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0049_int_temporal_001_intervened_t04",
+      "sequence_id": "hotel_0049",
+      "intervention_id": "hotel_0049_int_temporal_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0050_int_temporal_001_original_t02",
+      "sequence_id": "hotel_0050",
+      "intervention_id": "hotel_0050_int_temporal_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0050_int_temporal_001_intervened_t02",
+      "sequence_id": "hotel_0050",
+      "intervention_id": "hotel_0050_int_temporal_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0051_int_issue_001_original_t04",
+      "sequence_id": "hotel_0051",
+      "intervention_id": "hotel_0051_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0051_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0051",
+      "intervention_id": "hotel_0051_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0052_int_issue_001_original_t04",
+      "sequence_id": "hotel_0052",
+      "intervention_id": "hotel_0052_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0052_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0052",
+      "intervention_id": "hotel_0052_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0053_int_issue_001_original_t04",
+      "sequence_id": "hotel_0053",
+      "intervention_id": "hotel_0053_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0053_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0053",
+      "intervention_id": "hotel_0053_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0054_int_issue_001_original_t04",
+      "sequence_id": "hotel_0054",
+      "intervention_id": "hotel_0054_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0054_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0054",
+      "intervention_id": "hotel_0054_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0055_int_issue_001_original_t02",
+      "sequence_id": "hotel_0055",
+      "intervention_id": "hotel_0055_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0055_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0055",
+      "intervention_id": "hotel_0055_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0056_int_issue_001_original_t02",
+      "sequence_id": "hotel_0056",
+      "intervention_id": "hotel_0056_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0056_int_issue_001_original_t04",
+      "sequence_id": "hotel_0056",
+      "intervention_id": "hotel_0056_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0056_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0056",
+      "intervention_id": "hotel_0056_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0056_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0056",
+      "intervention_id": "hotel_0056_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0057_int_issue_001_original_t04",
+      "sequence_id": "hotel_0057",
+      "intervention_id": "hotel_0057_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0057_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0057",
+      "intervention_id": "hotel_0057_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0058_int_issue_001_original_t02",
+      "sequence_id": "hotel_0058",
+      "intervention_id": "hotel_0058_int_issue_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0058_int_issue_001_intervened_t02",
+      "sequence_id": "hotel_0058",
+      "intervention_id": "hotel_0058_int_issue_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0059_int_issue_001_original_t04",
+      "sequence_id": "hotel_0059",
+      "intervention_id": "hotel_0059_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0059_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0059",
+      "intervention_id": "hotel_0059_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0063_int_issue_001_original_t04",
+      "sequence_id": "hotel_0063",
+      "intervention_id": "hotel_0063_int_issue_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0063_int_issue_001_intervened_t04",
+      "sequence_id": "hotel_0063",
+      "intervention_id": "hotel_0063_int_issue_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0064_int_state_001_original_t04",
+      "sequence_id": "hotel_0064",
+      "intervention_id": "hotel_0064_int_state_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0065_int_state_001_original_t02",
+      "sequence_id": "hotel_0065",
+      "intervention_id": "hotel_0065_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0065_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0065",
+      "intervention_id": "hotel_0065_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0066_int_state_001_original_t02",
+      "sequence_id": "hotel_0066",
+      "intervention_id": "hotel_0066_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0066_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0066",
+      "intervention_id": "hotel_0066_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0066_int_state_001_intervened_t04",
+      "sequence_id": "hotel_0066",
+      "intervention_id": "hotel_0066_int_state_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0067_int_state_001_original_t02",
+      "sequence_id": "hotel_0067",
+      "intervention_id": "hotel_0067_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0067_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0067",
+      "intervention_id": "hotel_0067_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0068_int_state_001_intervened_t04",
+      "sequence_id": "hotel_0068",
+      "intervention_id": "hotel_0068_int_state_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0071_int_state_001_original_t02",
+      "sequence_id": "hotel_0071",
+      "intervention_id": "hotel_0071_int_state_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0071_int_state_001_intervened_t02",
+      "sequence_id": "hotel_0071",
+      "intervention_id": "hotel_0071_int_state_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0072_int_state_001_intervened_t04",
+      "sequence_id": "hotel_0072",
+      "intervention_id": "hotel_0072_int_state_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0073_int_state_001_intervened_t04",
+      "sequence_id": "hotel_0073",
+      "intervention_id": "hotel_0073_int_state_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0077_int_remove_001_intervened_t04",
+      "sequence_id": "hotel_0077",
+      "intervention_id": "hotel_0077_int_remove_001",
+      "variant": "intervened",
+      "t": 4,
+      "type": "pending_without_dissatisfied_sentiment",
+      "details": "Pending state usually should have dissatisfied guest sentiment."
+    },
+    {
+      "prefix_id": "hotel_0078_int_remove_001_original_t04",
+      "sequence_id": "hotel_0078",
+      "intervention_id": "hotel_0078_int_remove_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0079_int_remove_001_original_t02",
+      "sequence_id": "hotel_0079",
+      "intervention_id": "hotel_0079_int_remove_001",
+      "variant": "original",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0079_int_remove_001_intervened_t02",
+      "sequence_id": "hotel_0079",
+      "intervention_id": "hotel_0079_int_remove_001",
+      "variant": "intervened",
+      "t": 2,
+      "type": "assigned_state_with_null_department",
+      "details": "State is assigned but assigned_department is null."
+    },
+    {
+      "prefix_id": "hotel_0080_int_remove_001_original_t04",
+      "sequence_id": "hotel_0080",
+      "intervention_id": "hotel_0080_int_remove_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    },
+    {
+      "prefix_id": "hotel_0088_int_remove_001_original_t04",
+      "sequence_id": "hotel_0088",
+      "intervention_id": "hotel_0088_int_remove_001",
+      "variant": "original",
+      "t": 4,
+      "type": "resolved_like_state_with_null_delay",
+      "details": "Resolved/partially_resolved state usually should have delay set."
+    }
+  ]
+}

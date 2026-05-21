@@ -1,0 +1,56 @@
+{
+  "input_path": "data/processed/temporal_prefixes.jsonl",
+  "build_report_path": "outputs/validation/temporal_prefixes_build_report.json",
+  "total_prefix_rows": 5522,
+  "json_parse_errors_count": 0,
+  "json_parse_errors": [],
+  "duplicate_prefix_ids_count": 0,
+  "duplicate_prefix_ids": [],
+  "counts": {
+    "variant": {
+      "original": 2761,
+      "intervened": 2761
+    },
+    "intervention_type_over_prefix_rows": {
+      "issue_type_change": 1428,
+      "state_change": 1458,
+      "event_removal": 1314,
+      "temporal_reorder": 1322
+    },
+    "temporal_issue_state": {
+      "reported": 1180,
+      "assigned": 995,
+      "in_progress": 1240,
+      "resolved": 1157,
+      "partially_resolved": 372,
+      "unresolved": 382,
+      "pending": 196
+    },
+    "final_issue_state": {
+      "resolved": 2967,
+      "partially_resolved": 1047,
+      "unresolved": 1043,
+      "pending": 465
+    },
+    "prefix_rows_by_intervention_id_min": 10,
+    "prefix_rows_by_intervention_id_max": 14
+  },
+  "build_report_checks": {
+    "expected_num_prefix_rows": 5522,
+    "actual_num_prefix_rows": 5522,
+    "num_prefix_rows_match": true,
+    "expected_variant_counts": {
+      "original": 2761,
+      "intervened": 2761
+    },
+    "actual_variant_counts": {
+      "original": 2761,
+      "intervened": 2761
+    },
+    "variant_counts_match": true
+  },
+  "validation_errors_count": 0,
+  "validation_error_type_counts": {},
+  "validation_errors": [],
+  "passed": true
+}

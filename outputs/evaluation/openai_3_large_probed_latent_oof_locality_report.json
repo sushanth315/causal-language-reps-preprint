@@ -1,0 +1,115 @@
+{
+  "embeddings_path": "data/processed/gold_temporal_prefix_embeddings_text_embedding_3_large.jsonl",
+  "name": "openai_3_large",
+  "random_seed": 42,
+  "num_folds": 5,
+  "embedding_rows": 5522,
+  "embedding_dim_counts": {
+    "3072": 5522
+  },
+  "embedding_model_counts": {
+    "text-embedding-3-large": 5522
+  },
+  "field_predictions": 38654,
+  "reconstructed_prefix_states": 5522,
+  "prefix_state_count_match": true,
+  "state_accuracy": {
+    "num_field_prediction_rows": 38654,
+    "overall_accuracy": 0.791638640244218,
+    "static_field_accuracy": 0.6902088615236025,
+    "dynamic_field_accuracy": 0.8677109742846795,
+    "overall_macro_f1": 0.7027827720576638,
+    "static_macro_f1": 0.6789552466473667,
+    "dynamic_macro_f1": 0.7206534161153866,
+    "field_accuracy": {
+      "assigned_department": 0.9849692140528794,
+      "guest_sentiment": 0.9969214052879392,
+      "issue_state": 0.9125316914161535,
+      "issue_type": 1.0,
+      "resolution_delay": 0.9203187250996016,
+      "room": 0.08565737051792828,
+      "root_cause": 0.6410720753350235
+    },
+    "field_balanced_accuracy": {
+      "assigned_department": 0.9868359382240123,
+      "guest_sentiment": 0.9950312223326286,
+      "issue_state": 0.8705663626833473,
+      "issue_type": 1.0,
+      "resolution_delay": 0.8767366789292941,
+      "room": 0.05389254919483678,
+      "root_cause": 0.176530805662588
+    },
+    "field_macro_f1": {
+      "assigned_department": 0.9860163388873691,
+      "guest_sentiment": 0.9924102557379298,
+      "issue_state": 0.874993533655649,
+      "issue_type": 1.0,
+      "resolution_delay": 0.8678556897803916,
+      "room": 0.05084940105473119,
+      "root_cause": 0.147354185287576
+    },
+    "field_rows": {
+      "assigned_department": 5522,
+      "guest_sentiment": 5522,
+      "issue_state": 5522,
+      "issue_type": 5522,
+      "resolution_delay": 5522,
+      "room": 5522,
+      "root_cause": 5522
+    }
+  },
+  "locality": {
+    "num_rows": 19327,
+    "target_rows": 3623,
+    "constant_rows": 15704,
+    "target_temporal_accuracy": 0.8241788573005796,
+    "target_change_detection_accuracy": 0.9384487993375655,
+    "constant_temporal_preservation_accuracy": 0.9435175751400917,
+    "temporal_locality_score": 0.9211465825011642,
+    "prefix_pairs": 2761,
+    "missing_pairs": 0,
+    "by_intervention_type": {
+      "event_removal": {
+        "num_rows": 4599,
+        "target_rows": 579,
+        "constant_rows": 4020,
+        "target_temporal_accuracy": 0.8911917098445595,
+        "target_change_detection_accuracy": 0.8739205526770294,
+        "constant_temporal_preservation_accuracy": 0.9763681592039801,
+        "temporal_locality_score": 0.9656447053707328
+      },
+      "issue_type_change": {
+        "num_rows": 4998,
+        "target_rows": 1735,
+        "constant_rows": 3263,
+        "target_temporal_accuracy": 0.8011527377521613,
+        "target_change_detection_accuracy": 0.9982708933717579,
+        "constant_temporal_preservation_accuracy": 0.8412503830830524,
+        "temporal_locality_score": 0.8273309323729492
+      },
+      "state_change": {
+        "num_rows": 5103,
+        "target_rows": 547,
+        "constant_rows": 4556,
+        "target_temporal_accuracy": 0.8665447897623401,
+        "target_change_detection_accuracy": 0.9104204753199269,
+        "constant_temporal_preservation_accuracy": 0.9776119402985075,
+        "temporal_locality_score": 0.9657064471879286
+      },
+      "temporal_reorder": {
+        "num_rows": 4627,
+        "target_rows": 762,
+        "constant_rows": 3865,
+        "target_temporal_accuracy": 0.7952755905511811,
+        "target_change_detection_accuracy": 0.8713910761154856,
+        "constant_temporal_preservation_accuracy": 0.9554980595084088,
+        "temporal_locality_score": 0.9291117354657445
+      }
+    }
+  },
+  "outputs": {
+    "field_predictions": "outputs/evaluation/openai_3_large_probed_latent_oof_field_predictions.jsonl",
+    "prefix_states": "outputs/evaluation/openai_3_large_probed_latent_oof_prefix_states.jsonl",
+    "locality_rows": "outputs/evaluation/openai_3_large_probed_latent_oof_locality_rows.jsonl"
+  }
+}

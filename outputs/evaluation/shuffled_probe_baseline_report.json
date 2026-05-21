@@ -1,0 +1,331 @@
+{
+  "embeddings_path": "data/processed/gold_temporal_prefix_embeddings.jsonl",
+  "real_oof_predictions_path": "outputs/evaluation/probed_latent_oof_field_predictions.jsonl",
+  "random_seed": 42,
+  "num_folds": 5,
+  "num_shuffle_runs": 3,
+  "num_prediction_rows": 193270,
+  "summary": {
+    "field_results": {
+      "assigned_department": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 6,
+          "num_pred_classes": 1,
+          "accuracy": 0.218761318362912,
+          "balanced_accuracy": 0.16666666666666666,
+          "macro_f1": 0.05983159980188212,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 6,
+          "num_pred_classes": 6,
+          "accuracy": 0.9815284317276349,
+          "balanced_accuracy": 0.9837261409458246,
+          "macro_f1": 0.983030716705595,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 6,
+          "num_pred_classes": 6,
+          "accuracy": 0.16992635518531932,
+          "balanced_accuracy": 0.16913540487523973,
+          "macro_f1": 0.16756617222500206,
+          "true_label_seen_in_train_rate": 1.0
+        }
+      },
+      "guest_sentiment": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 3,
+          "num_pred_classes": 1,
+          "accuracy": 0.8549438609199566,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.307266751277295,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 3,
+          "num_pred_classes": 3,
+          "accuracy": 0.995110467222021,
+          "balanced_accuracy": 0.9931866352336945,
+          "macro_f1": 0.9880556161477069,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 3,
+          "num_pred_classes": 3,
+          "accuracy": 0.5735240854762768,
+          "balanced_accuracy": 0.3240029426926652,
+          "macro_f1": 0.30806265945564176,
+          "true_label_seen_in_train_rate": 1.0
+        }
+      },
+      "issue_state": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 7,
+          "num_pred_classes": 1,
+          "accuracy": 0.22455632017385005,
+          "balanced_accuracy": 0.14285714285714285,
+          "macro_f1": 0.052393628258756916,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 7,
+          "num_pred_classes": 7,
+          "accuracy": 0.90818544005795,
+          "balanced_accuracy": 0.8689037873737618,
+          "macro_f1": 0.8691965644424727,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 7,
+          "num_pred_classes": 7,
+          "accuracy": 0.1710129180248702,
+          "balanced_accuracy": 0.15275992799280314,
+          "macro_f1": 0.14786903801607637,
+          "true_label_seen_in_train_rate": 1.0
+        }
+      },
+      "issue_type": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 5,
+          "num_pred_classes": 1,
+          "accuracy": 0.25679101774719304,
+          "balanced_accuracy": 0.2,
+          "macro_f1": 0.08172910662824208,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 5,
+          "num_pred_classes": 5,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 5,
+          "num_pred_classes": 5,
+          "accuracy": 0.2002897500905469,
+          "balanced_accuracy": 0.2008615665550752,
+          "macro_f1": 0.19864077502560565,
+          "true_label_seen_in_train_rate": 1.0
+        }
+      },
+      "resolution_delay": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 4,
+          "num_pred_classes": 1,
+          "accuracy": 0.6235059760956175,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.19202453987730062,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 4,
+          "num_pred_classes": 4,
+          "accuracy": 0.9177834118073162,
+          "balanced_accuracy": 0.876351082458158,
+          "macro_f1": 0.8673338507412545,
+          "true_label_seen_in_train_rate": 1.0
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 4,
+          "num_pred_classes": 4,
+          "accuracy": 0.31190389955330194,
+          "balanced_accuracy": 0.24858796782638357,
+          "macro_f1": 0.23324790299684608,
+          "true_label_seen_in_train_rate": 1.0
+        }
+      },
+      "room": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 333,
+          "num_pred_classes": 4,
+          "accuracy": 0.0018109380659181455,
+          "balanced_accuracy": 0.0005362505362505362,
+          "macro_f1": 2.655175068968172e-05,
+          "true_label_seen_in_train_rate": 0.5248098515030786
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 333,
+          "num_pred_classes": 309,
+          "accuracy": 0.08438971387178558,
+          "balanced_accuracy": 0.05188917586793403,
+          "macro_f1": 0.04723671202651562,
+          "true_label_seen_in_train_rate": 0.5248098515030786
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 333,
+          "num_pred_classes": 333,
+          "accuracy": 0.0023542194856935894,
+          "balanced_accuracy": 0.0012020390288364144,
+          "macro_f1": 0.0011495430604628663,
+          "true_label_seen_in_train_rate": 0.5248098515030786
+        }
+      },
+      "root_cause": {
+        "majority_train_label": {
+          "num_rows": 5522,
+          "num_true_classes": 449,
+          "num_pred_classes": 1,
+          "accuracy": 0.4022093444404201,
+          "balanced_accuracy": 0.0022271714922048997,
+          "macro_f1": 0.0012776825220682116,
+          "true_label_seen_in_train_rate": 0.6897863093082217
+        },
+        "real_oof_probe": {
+          "num_rows": 5522,
+          "num_true_classes": 449,
+          "num_pred_classes": 289,
+          "accuracy": 0.6417964505613908,
+          "balanced_accuracy": 0.17784992501012584,
+          "macro_f1": 0.14754994853737705,
+          "true_label_seen_in_train_rate": 0.6897863093082217
+        },
+        "shuffled_label_probe": {
+          "num_rows": 16566,
+          "num_true_classes": 449,
+          "num_pred_classes": 449,
+          "accuracy": 0.031993239164553905,
+          "balanced_accuracy": 0.0009545806789109548,
+          "macro_f1": 0.0009088242301078175,
+          "true_label_seen_in_train_rate": 0.6897863093082217
+        }
+      }
+    },
+    "comparison_rows": [
+      {
+        "field": "room",
+        "field_type": "static",
+        "real_accuracy": 0.08438971387178558,
+        "majority_accuracy": 0.0018109380659181455,
+        "shuffled_accuracy": 0.0023542194856935894,
+        "real_macro_f1": 0.04723671202651562,
+        "majority_macro_f1": 2.655175068968172e-05,
+        "shuffled_macro_f1": 0.0011495430604628663,
+        "real_minus_majority_accuracy": 0.08257877580586744,
+        "real_minus_shuffled_accuracy": 0.08203549438609199
+      },
+      {
+        "field": "issue_type",
+        "field_type": "static",
+        "real_accuracy": 1.0,
+        "majority_accuracy": 0.25679101774719304,
+        "shuffled_accuracy": 0.2002897500905469,
+        "real_macro_f1": 1.0,
+        "majority_macro_f1": 0.08172910662824208,
+        "shuffled_macro_f1": 0.19864077502560565,
+        "real_minus_majority_accuracy": 0.743208982252807,
+        "real_minus_shuffled_accuracy": 0.799710249909453
+      },
+      {
+        "field": "issue_state",
+        "field_type": "dynamic",
+        "real_accuracy": 0.90818544005795,
+        "majority_accuracy": 0.22455632017385005,
+        "shuffled_accuracy": 0.1710129180248702,
+        "real_macro_f1": 0.8691965644424727,
+        "majority_macro_f1": 0.052393628258756916,
+        "shuffled_macro_f1": 0.14786903801607637,
+        "real_minus_majority_accuracy": 0.6836291198840999,
+        "real_minus_shuffled_accuracy": 0.7371725220330798
+      },
+      {
+        "field": "resolution_delay",
+        "field_type": "dynamic",
+        "real_accuracy": 0.9177834118073162,
+        "majority_accuracy": 0.6235059760956175,
+        "shuffled_accuracy": 0.31190389955330194,
+        "real_macro_f1": 0.8673338507412545,
+        "majority_macro_f1": 0.19202453987730062,
+        "shuffled_macro_f1": 0.23324790299684608,
+        "real_minus_majority_accuracy": 0.2942774357116986,
+        "real_minus_shuffled_accuracy": 0.6058795122540142
+      },
+      {
+        "field": "assigned_department",
+        "field_type": "static",
+        "real_accuracy": 0.9815284317276349,
+        "majority_accuracy": 0.218761318362912,
+        "shuffled_accuracy": 0.16992635518531932,
+        "real_macro_f1": 0.983030716705595,
+        "majority_macro_f1": 0.05983159980188212,
+        "shuffled_macro_f1": 0.16756617222500206,
+        "real_minus_majority_accuracy": 0.7627671133647229,
+        "real_minus_shuffled_accuracy": 0.8116020765423156
+      },
+      {
+        "field": "root_cause",
+        "field_type": "dynamic",
+        "real_accuracy": 0.6417964505613908,
+        "majority_accuracy": 0.4022093444404201,
+        "shuffled_accuracy": 0.031993239164553905,
+        "real_macro_f1": 0.14754994853737705,
+        "majority_macro_f1": 0.0012776825220682116,
+        "shuffled_macro_f1": 0.0009088242301078175,
+        "real_minus_majority_accuracy": 0.23958710612097067,
+        "real_minus_shuffled_accuracy": 0.6098032113968369
+      },
+      {
+        "field": "guest_sentiment",
+        "field_type": "dynamic",
+        "real_accuracy": 0.995110467222021,
+        "majority_accuracy": 0.8549438609199566,
+        "shuffled_accuracy": 0.5735240854762768,
+        "real_macro_f1": 0.9880556161477069,
+        "majority_macro_f1": 0.307266751277295,
+        "shuffled_macro_f1": 0.30806265945564176,
+        "real_minus_majority_accuracy": 0.14016660630206446,
+        "real_minus_shuffled_accuracy": 0.42158638174574425
+      }
+    ],
+    "averages": {
+      "overall": {
+        "real_accuracy": 0.7898277021782997,
+        "majority_accuracy": 0.3689398251151239,
+        "shuffled_accuracy": 0.2087149238543661,
+        "real_macro_f1": 0.700343344085846,
+        "majority_macro_f1": 0.09922140858803352,
+        "shuffled_macro_f1": 0.1510635592871061
+      },
+      "static": {
+        "real_accuracy": 0.6886393818664734,
+        "majority_accuracy": 0.15912109139200772,
+        "shuffled_accuracy": 0.12419010825385328,
+        "real_macro_f1": 0.6767558095773701,
+        "majority_macro_f1": 0.04719575272693796,
+        "shuffled_macro_f1": 0.12245216343702352
+      },
+      "dynamic": {
+        "real_accuracy": 0.8657189424121695,
+        "majority_accuracy": 0.526303875407461,
+        "shuffled_accuracy": 0.2721085355547507,
+        "real_macro_f1": 0.7180339949672028,
+        "majority_macro_f1": 0.1382406504838552,
+        "shuffled_macro_f1": 0.172522106174668
+      }
+    }
+  },
+  "interpretation_hint": {
+    "what_this_tests": "This tests whether the strong real OOF probe results depend on real relationships between embeddings and labels. Shuffled-label probes break that relationship while keeping the same embeddings, label distribution, folds, and model class.",
+    "expected_result": "If real probes are meaningful, real OOF accuracy should be much higher than shuffled-label probe accuracy and majority-class accuracy, especially for low-cardinality temporal fields."
+  }
+}

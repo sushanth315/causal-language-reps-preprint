@@ -1,0 +1,414 @@
+{
+  "input_path": "data/processed/gold_temporal_prefixes.jsonl",
+  "num_input_prefix_rows": 5522,
+  "num_prefix_pairs": 2761,
+  "surface_metrics": [
+    "tfidf_cosine_distance",
+    "token_jaccard_distance",
+    "token_edit_distance"
+  ],
+  "shift_summary": {
+    "count": 2761,
+    "overall": {
+      "tfidf_cosine_distance": {
+        "mean": 0.2750499253966377,
+        "std": 0.2632751050001217,
+        "min": 0.0,
+        "max": 0.9025945378450033
+      },
+      "token_jaccard_distance": {
+        "mean": 0.2433194183677564,
+        "std": 0.2130592718926128,
+        "min": 0.0,
+        "max": 0.75
+      },
+      "token_edit_distance": {
+        "mean": 0.21237318579639353,
+        "std": 0.18992000020556954,
+        "min": 0.0,
+        "max": 0.6666666666666666
+      }
+    },
+    "by_intervention_type": {
+      "event_removal": {
+        "count": 657,
+        "tfidf_cosine_distance": {
+          "mean": 0.09576189752604769,
+          "std": 0.12115479016673532,
+          "min": 0.0,
+          "max": 0.5742787428712632
+        },
+        "token_jaccard_distance": {
+          "mean": 0.09555690861316349,
+          "std": 0.11783831008323918,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "token_edit_distance": {
+          "mean": 0.0790627195020241,
+          "std": 0.09871774255761309,
+          "min": 0.0,
+          "max": 0.46511627906976744
+        }
+      },
+      "issue_type_change": {
+        "count": 714,
+        "tfidf_cosine_distance": {
+          "mean": 0.6379146647917423,
+          "std": 0.12741991619638757,
+          "min": 0.19061026451544016,
+          "max": 0.9025945378450033
+        },
+        "token_jaccard_distance": {
+          "mean": 0.5054016633188981,
+          "std": 0.09700172090645194,
+          "min": 0.2142857142857143,
+          "max": 0.75
+        },
+        "token_edit_distance": {
+          "mean": 0.4100969881281264,
+          "std": 0.10809859543535284,
+          "min": 0.1111111111111111,
+          "max": 0.6666666666666666
+        }
+      },
+      "state_change": {
+        "count": 729,
+        "tfidf_cosine_distance": {
+          "mean": 0.08306512609833623,
+          "std": 0.11361691914337237,
+          "min": 0.0,
+          "max": 0.4509685353418339
+        },
+        "token_jaccard_distance": {
+          "mean": 0.08853223058440653,
+          "std": 0.11749669942390127,
+          "min": 0.0,
+          "max": 0.4225352112676056
+        },
+        "token_edit_distance": {
+          "mean": 0.06943703870885967,
+          "std": 0.0937466517262154,
+          "min": 0.0,
+          "max": 0.3875
+        }
+      },
+      "temporal_reorder": {
+        "count": 661,
+        "tfidf_cosine_distance": {
+          "mean": 0.2730283354894281,
+          "std": 0.1683086483090711,
+          "min": 0.0,
+          "max": 0.616557014360868
+        },
+        "token_jaccard_distance": {
+          "mean": 0.2778021807092322,
+          "std": 0.16404751040219237,
+          "min": 0.0,
+          "max": 0.5625
+        },
+        "token_edit_distance": {
+          "mean": 0.2889399523884614,
+          "std": 0.17427958245225356,
+          "min": 0.0,
+          "max": 0.5571428571428572
+        }
+      }
+    },
+    "by_timestep": {
+      "1": {
+        "count": 520,
+        "tfidf_cosine_distance": {
+          "mean": 0.15708334667042922,
+          "std": 0.27354432246355137,
+          "min": 0.0,
+          "max": 0.8206809757530364
+        },
+        "token_jaccard_distance": {
+          "mean": 0.1360214882128649,
+          "std": 0.23624634006780657,
+          "min": 0.0,
+          "max": 0.7407407407407407
+        },
+        "token_edit_distance": {
+          "mean": 0.10986324796302523,
+          "std": 0.19536681327890293,
+          "min": 0.0,
+          "max": 0.65
+        }
+      },
+      "2": {
+        "count": 520,
+        "tfidf_cosine_distance": {
+          "mean": 0.2292589002745931,
+          "std": 0.26457031410495924,
+          "min": 0.0,
+          "max": 0.8236692082460392
+        },
+        "token_jaccard_distance": {
+          "mean": 0.19970470386905476,
+          "std": 0.21954286648656496,
+          "min": 0.0,
+          "max": 0.6744186046511628
+        },
+        "token_edit_distance": {
+          "mean": 0.15498835488752474,
+          "std": 0.17441494472328825,
+          "min": 0.0,
+          "max": 0.6388888888888888
+        }
+      },
+      "3": {
+        "count": 520,
+        "tfidf_cosine_distance": {
+          "mean": 0.2882987260874335,
+          "std": 0.2919055741350709,
+          "min": 0.0,
+          "max": 0.8918017161677769
+        },
+        "token_jaccard_distance": {
+          "mean": 0.2494221072800864,
+          "std": 0.24105634668209602,
+          "min": 0.0,
+          "max": 0.6981132075471699
+        },
+        "token_edit_distance": {
+          "mean": 0.2160354161192711,
+          "std": 0.21275317052210946,
+          "min": 0.0,
+          "max": 0.6444444444444445
+        }
+      },
+      "4": {
+        "count": 520,
+        "tfidf_cosine_distance": {
+          "mean": 0.32999177764065746,
+          "std": 0.24920966899878602,
+          "min": 0.0,
+          "max": 0.9025945378450033
+        },
+        "token_jaccard_distance": {
+          "mean": 0.2865007921795504,
+          "std": 0.17978495939470593,
+          "min": 0.0,
+          "max": 0.7096774193548387
+        },
+        "token_edit_distance": {
+          "mean": 0.27472193301410824,
+          "std": 0.1769076677980031,
+          "min": 0.0,
+          "max": 0.64
+        }
+      },
+      "5": {
+        "count": 520,
+        "tfidf_cosine_distance": {
+          "mean": 0.3517169254294569,
+          "std": 0.20006276508325882,
+          "min": 0.0,
+          "max": 0.8796971057557623
+        },
+        "token_jaccard_distance": {
+          "mean": 0.32226725278632923,
+          "std": 0.1365480160912303,
+          "min": 0.0,
+          "max": 0.75
+        },
+        "token_edit_distance": {
+          "mean": 0.2888079914269463,
+          "std": 0.1358886986154005,
+          "min": 0.0,
+          "max": 0.6666666666666666
+        }
+      },
+      "6": {
+        "count": 160,
+        "tfidf_cosine_distance": {
+          "mean": 0.33684250466874893,
+          "std": 0.1766325693954929,
+          "min": 0.09496257421464971,
+          "max": 0.8061495554636919
+        },
+        "token_jaccard_distance": {
+          "mean": 0.3166658016901444,
+          "std": 0.12394470047977066,
+          "min": 0.05555555555555558,
+          "max": 0.6741573033707865
+        },
+        "token_edit_distance": {
+          "mean": 0.2689542418616191,
+          "std": 0.10466624875071939,
+          "min": 0.07142857142857142,
+          "max": 0.569620253164557
+        }
+      },
+      "7": {
+        "count": 1,
+        "tfidf_cosine_distance": {
+          "mean": 0.21621169978002064,
+          "std": 0.0,
+          "min": 0.21621169978002064,
+          "max": 0.21621169978002064
+        },
+        "token_jaccard_distance": {
+          "mean": 0.30188679245283023,
+          "std": 0.0,
+          "min": 0.30188679245283023,
+          "max": 0.30188679245283023
+        },
+        "token_edit_distance": {
+          "mean": 0.2328767123287671,
+          "std": 0.0,
+          "min": 0.2328767123287671,
+          "max": 0.2328767123287671
+        }
+      }
+    },
+    "by_num_gold_changed_fields": {
+      "0": {
+        "count": 1070,
+        "tfidf_cosine_distance": {
+          "mean": 0.035214614695246775,
+          "std": 0.0907934912612604,
+          "min": 0.0,
+          "max": 0.49505917903783736
+        },
+        "token_jaccard_distance": {
+          "mean": 0.035173189836717494,
+          "std": 0.09108052194941726,
+          "min": 0.0,
+          "max": 0.4897959183673469
+        },
+        "token_edit_distance": {
+          "mean": 0.03975616120253674,
+          "std": 0.10638017893155301,
+          "min": 0.0,
+          "max": 0.5535714285714286
+        }
+      },
+      "1": {
+        "count": 394,
+        "tfidf_cosine_distance": {
+          "mean": 0.37259435498832216,
+          "std": 0.2061155266382719,
+          "min": 0.0,
+          "max": 0.8206809757530364
+        },
+        "token_jaccard_distance": {
+          "mean": 0.3458170137602601,
+          "std": 0.16423186261290715,
+          "min": 0.0,
+          "max": 0.7407407407407407
+        },
+        "token_edit_distance": {
+          "mean": 0.31847895756548233,
+          "std": 0.1532703116924383,
+          "min": 0.0,
+          "max": 0.65
+        }
+      },
+      "2": {
+        "count": 667,
+        "tfidf_cosine_distance": {
+          "mean": 0.3395180384271293,
+          "std": 0.18099270555777924,
+          "min": 0.0,
+          "max": 0.8236692082460392
+        },
+        "token_jaccard_distance": {
+          "mean": 0.32507306268377784,
+          "std": 0.13759148549079803,
+          "min": 0.0,
+          "max": 0.6744186046511628
+        },
+        "token_edit_distance": {
+          "mean": 0.2793225294315612,
+          "std": 0.13421627327394733,
+          "min": 0.0,
+          "max": 0.6388888888888888
+        }
+      },
+      "3": {
+        "count": 625,
+        "tfidf_cosine_distance": {
+          "mean": 0.5544065507905431,
+          "std": 0.20802720739338385,
+          "min": 0.08064556519642696,
+          "max": 0.9025945378450033
+        },
+        "token_jaccard_distance": {
+          "mean": 0.4465967447284458,
+          "std": 0.14021763379137775,
+          "min": 0.13461538461538458,
+          "max": 0.75
+        },
+        "token_edit_distance": {
+          "mean": 0.36842575389959337,
+          "std": 0.13610473799882467,
+          "min": 0.07352941176470588,
+          "max": 0.6666666666666666
+        }
+      },
+      "4": {
+        "count": 5,
+        "tfidf_cosine_distance": {
+          "mean": 0.3936809111637765,
+          "std": 0.03315731988359253,
+          "min": 0.3563307247635683,
+          "max": 0.4417816688930599
+        },
+        "token_jaccard_distance": {
+          "mean": 0.3941998602375961,
+          "std": 0.06335007508216205,
+          "min": 0.33333333333333337,
+          "max": 0.5
+        },
+        "token_edit_distance": {
+          "mean": 0.35366817964644054,
+          "std": 0.021966387193780097,
+          "min": 0.3230769230769231,
+          "max": 0.38095238095238093
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "tfidf_cosine_distance": {
+      "noise_count": 1070,
+      "noise_mean": 0.03521461469524679,
+      "noise_std": 0.0907934912612604,
+      "noise_p90": 0.18388635501332673,
+      "noise_p95": 0.2696202579245591,
+      "noise_p99": 0.3893654533501698,
+      "threshold_p95": 0.2696202579245591,
+      "threshold_mean_plus_3std": 0.307595088479028,
+      "chosen_threshold": 0.307595088479028
+    },
+    "token_jaccard_distance": {
+      "noise_count": 1070,
+      "noise_mean": 0.035173189836717474,
+      "noise_std": 0.09108052194941726,
+      "noise_p90": 0.17580518460329936,
+      "noise_p95": 0.28300724637681157,
+      "noise_p99": 0.37403995560488323,
+      "threshold_p95": 0.28300724637681157,
+      "threshold_mean_plus_3std": 0.30841475568496923,
+      "chosen_threshold": 0.30841475568496923
+    },
+    "token_edit_distance": {
+      "noise_count": 1070,
+      "noise_mean": 0.039756161202536756,
+      "noise_std": 0.10638017893155301,
+      "noise_p90": 0.19678571428571437,
+      "noise_p95": 0.3315040650406502,
+      "noise_p99": 0.4545206567796608,
+      "threshold_p95": 0.3315040650406502,
+      "threshold_mean_plus_3std": 0.3588966979971958,
+      "chosen_threshold": 0.3588966979971958
+    }
+  },
+  "interpretation_hint": {
+    "what_this_tests": "This tests whether raw original/intervened prefix differences are already visible from surface text similarity baselines such as TF-IDF, token overlap, and token edit distance.",
+    "how_to_use": "Compare these results to latent embedding cosine shifts and latent onset alignment. If surface baselines show the same pattern as raw embeddings, then raw embedding behavior may be largely driven by lexical edit magnitude."
+  }
+}
